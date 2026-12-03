@@ -1,5 +1,6 @@
 # ha-light-card
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![HACS Validation](https://github.com/juju35/ha-light-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-light-card/actions/workflows/hacs.yml)
 [![Validate](https://github.com/juju35/ha-light-card/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-light-card/actions/workflows/validate.yml)
@@ -7,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/juju35/ha-light-card)](https://github.com/juju35/ha-light-card/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-light-card/blob/main/LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/images/icon.svg" alt="Light Card" width="120"></p>
 
@@ -89,6 +91,7 @@ Any integration with `light` entities works: the card reads their brightness, co
 | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/images/home_assistant.png" alt="" width="16"> [Group](https://www.home-assistant.io/integrations/group/) (built in) | Light groups, shown with their lights as tiles |
 | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/images/home_assistant.png" alt="" width="16"> [Switch as X](https://www.home-assistant.io/integrations/switch_as_x/) (built in), or a `switch` | A lamp on a smart plug |
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (recommended)
@@ -114,6 +117,7 @@ The Marketplace registers the dashboard resource for you: `/local/community/ha-l
    - URL: `/local/ha-light-card.js`
    - Type: **JavaScript Module**
 4. Clear your browser cache and refresh
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
