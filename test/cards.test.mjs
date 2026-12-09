@@ -170,6 +170,19 @@ test("power (#28): power_entity, else the power sensor of the light's device; sh
   assert.doesNotMatch(make("light-mini-card", LAMP, plug("off", "0.3")).shadowRoot.innerHTML, /W<\/span>/);
   assert.doesNotMatch(make("light-card", LAMP, plug("on", "unavailable")).shadowRoot.innerHTML, /class="pwv"/);
   assert.equal(make("light-card", LAMP)._items.power, null);
+  // Two power sensors on the device (a two-channel relay): which one is the light's is not known, power_entity decides
+  const twin = plug();
+  twin.entities["sensor.floor_lamp_power_2"] = { device_id: "lamp", platform: "hue" };
+  twin.states["sensor.floor_lamp_power_2"] = { entity_id: "sensor.floor_lamp_power_2", state: "40", attributes: { device_class: "power", unit_of_measurement: "W" } };
+  assert.equal(make("light-card", LAMP, twin)._items.power, null);
+  // A sensor whose state (and device class) comes after the first draw is found then
+  const late = plug();
+  const loading = late.states["sensor.floor_lamp_power"];
+  late.states["sensor.floor_lamp_power"] = { entity_id: "sensor.floor_lamp_power", state: "unavailable", attributes: {} };
+  const card = make("light-card", LAMP, late);
+  assert.equal(card._items.power, null);
+  card.hass = { ...late, states: { ...late.states, "sensor.floor_lamp_power": loading } };
+  assert.equal(card._items.power, "8.4 W");
 });
 
 test("mini card: a tap switches the light, a hold opens its dialog, its buttons keep their click (#9)", () => {

@@ -30,17 +30,22 @@ export class LightCard extends RcCard {
     return rcMemo((this._memo ||= {}), "lights", [h.entities], () => lcLights(h))[0];
   }
 
-  // The power sensor of the light: `power_entity`, else a sensor of the light's device whose device class is power
-  // (a smart plug or a relay that measures the lamp, a bulb that reports its draw).
+  // The power sensor of the light: `power_entity`, else the power sensor of the light's device (a smart plug or a
+  // relay that measures the lamp, a bulb that reports its draw) — only when the device has a single one: a two-channel
+  // relay measures each channel, and which one is this light's is not known.
   _powerId(id) {
     const c = this._config;
     if (c.power_entity) return c.power_entity;
     const h = this._hass;
     const device = id && h.entities?.[id]?.device_id;
     if (!device) return null;
-    return rcMemo((this._memo ||= {}), `power:${id}`, [h.entities, device], () =>
-      Object.keys(h.entities).find((e) => e.startsWith("sensor.") && h.entities[e].device_id === device && !h.entities[e].hidden && h.states[e]?.attributes.device_class === "power") || null,
+    // The device's sensors are read from the registry once; their device class from the states on every update, as a
+    // sensor may get its state (and its attributes) after the card is drawn.
+    const sensors = rcMemo((this._memo ||= {}), `sensors:${id}`, [h.entities, device], () =>
+      Object.keys(h.entities).filter((e) => e.startsWith("sensor.") && h.entities[e].device_id === device && !h.entities[e].hidden),
     );
+    const power = sensors.filter((e) => h.states[e]?.attributes.device_class === "power");
+    return power.length === 1 ? power[0] : null;
   }
 
   // The power the light draws, formatted as Home Assistant does ("8.4 W"), or null when unknown.
