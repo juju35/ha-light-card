@@ -30,6 +30,30 @@ export class LightCard extends RcCard {
     return rcMemo((this._memo ||= {}), "lights", [h.entities], () => lcLights(h))[0];
   }
 
+  // The power sensor of the light: `power_entity`, else a sensor of the light's device whose device class is power
+  // (a smart plug or a relay that measures the lamp, a bulb that reports its draw).
+  _powerId(id) {
+    const c = this._config;
+    if (c.power_entity) return c.power_entity;
+    const h = this._hass;
+    const device = id && h.entities?.[id]?.device_id;
+    if (!device) return null;
+    return rcMemo((this._memo ||= {}), `power:${id}`, [h.entities, device], () =>
+      Object.keys(h.entities).find((e) => e.startsWith("sensor.") && h.entities[e].device_id === device && !h.entities[e].hidden && h.states[e]?.attributes.device_class === "power") || null,
+    );
+  }
+
+  // The power the light draws, formatted as Home Assistant does ("8.4 W"), or null when unknown.
+  _power(id) {
+    const h = this._hass;
+    const pid = this._powerId(id);
+    const ps = pid && h.states[pid];
+    if (!ps || rcUnavailable(ps) || ps.state === "unknown" || Number.isNaN(Number(ps.state))) return { powerId: pid, power: null };
+    const unit = ps.attributes.unit_of_measurement || "W";
+    const text = h.formatEntityState?.(ps) || `${new Intl.NumberFormat(this._lang(), { maximumFractionDigits: 1 }).format(Number(ps.state))} ${unit}`;
+    return { powerId: pid, power: text };
+  }
+
   // A member of the group as a { id, name, on, level, color } for its tile and its part of the fixture.
   _member(id, group = "") {
     const h = this._hass;
@@ -93,6 +117,7 @@ export class LightCard extends RcCard {
       members,
       parts,
       lit: members.filter((m) => m.on).length,
+      ...this._power(id),
     };
   }
 
@@ -138,6 +163,11 @@ export class LightCard extends RcCard {
     if (m.members.length) return m.lit ? this._t("group_on", { n: m.lit, t: m.members.length }) : this._t("st_off");
     if (m.state === "on") return m.caps.dim ? `${this._t("st_on")} · ${this._pct(m.level)}` : this._t("st_on");
     return this._t("st_off");
+  }
+
+  // The power is shown while the light is on (off, a plug reads its standby draw or nothing).
+  _powerOn(m) {
+    return m.state === "on" && !!m.power;
   }
 
   // The tone of the light: its effect, its colour temperature and white, or its colour.
@@ -232,6 +262,7 @@ export class LightCard extends RcCard {
     return `<div class="side">
         <button class="rv" title="${rcEsc(m.raw || this._status(m))}"><span class="big">${rcEsc(big[0])}</span><span class="u">${rcEsc(big[1])}</span></button>
         ${tone ? `<div class="tone"><span class="sw0" style="background:${m.color}"></span><span>${rcEsc(tone)}</span></div>` : ""}
+        ${this._powerOn(m) ? `<button class="pwv" data-id="${rcEsc(m.powerId)}" title="${rcEsc(this._t("power"))}">${lcIcon(LC_SVG.bolt)}<span>${rcEsc(m.power)}</span></button>` : ""}
         <div class="acts">${power}${presets}</div>
       </div>`;
   }
@@ -297,7 +328,7 @@ export class LightCard extends RcCard {
     const banner = c.illustration !== false;
     const night = banner && this._night();
     const status = m.none ? "" : this._status(m);
-    const parts = [m.none, m.state, m.kind, m.name, m.sub, m.level, m.color, m.kelvin, m.effect, m.members, m.parts, m.caps, banner, night, this._dark(), this._lang()];
+    const parts = [m.none, m.state, m.kind, m.name, m.sub, m.level, m.color, m.kelvin, m.effect, m.members, m.parts, m.caps, m.power, banner, night, this._dark(), this._lang()];
     if (!this._changed(parts)) return;
     const sub = m.sub ? `<div class="subt">${rcEsc(m.sub)}</div>` : "";
     const head = banner
@@ -468,6 +499,7 @@ export class LightCard extends RcCard {
         fn(ev);
       }, this._on);
     root.querySelector(".rv")?.addEventListener("click", () => rcMoreInfo(this, m.id), this._on);
+    root.querySelector(".pwv")?.addEventListener("click", () => rcMoreInfo(this, m.powerId), this._on);
     on(".pw", () => this._call(m.state === "on" ? "turn_off" : "turn_on"));
     on('[data-k="full"]', () => this._call("turn_on", { brightness_pct: 100 }));
     on('[data-k="night"]', () => this._call("turn_on", { brightness_pct: 10 }));
@@ -517,6 +549,10 @@ export class LightCard extends RcCard {
     .tone { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 14px; font-weight: 500;
             color: color-mix(in srgb, var(--c) 55%, var(--primary-text-color, #212121)); }
     .tone span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pwv { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-width: 0;
+           font-size: 13px; font-weight: 500; color: var(--secondary-text-color); }
+    .pwv svg { flex: none; width: 14px; height: 14px; }
+    .pwv:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 4px; }
     .sw0 { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
     .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .pw, .gb, .sw, .chip, .mt { all: unset; box-sizing: border-box; cursor: pointer; }
@@ -622,6 +658,10 @@ export class LightCard extends RcCard {
     @container (max-width: 340px) { .banner, ha-card.bn > .banner { --sw: 112px; --sk: .62; } }
     @container (max-width: 260px) { .banner, ha-card.bn > .banner { --sw: 70px; --sk: .5; } }
     .banner .rs { display: flex; flex-wrap: wrap; gap: 4px; height: 20px; margin: 3px 0 0 -2px; min-width: 0; overflow: hidden; }
+    .banner .rs:has(.pw-chip) { flex-wrap: nowrap; }
+    .rs .pw-chip { flex: none; }
+    .banner .rs:has(.pw-chip) > .r:not(.pw-chip) { flex: 0 1 auto; min-width: 0; }
+    .banner .rs .pill > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .banner .r { flex: none; line-height: 20px; padding: 0 7px; color: var(--bt); background: rgba(255,255,255,.62); }
     .banner .r.pill { color: color-mix(in srgb, var(--c) 60%, #10283f); background: rgba(255,255,255,.78); }
     .banner.night .r { background: rgba(10,20,40,.4); }

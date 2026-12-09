@@ -46,6 +46,7 @@ The cards share the look of the other ha-* cards (illustrated header with a stat
 
 - **The fixture is the slider**: drawn big, lit in the light's own colour (its RGB, else its colour temperature) and as bright as the light, with a rail and its knob at its right. Drag it up and down for the brightness (shown at once, sent when released), tap it to switch the light on or off; from the keyboard, ↑ / ↓ step by 10 % and Enter / Space switch. A light that does not dim (an on/off light, a lamp on a switch) is switched only
 - **Beside it**: the brightness in big, the tone (*2,700 K · Warm white*, *Colour*, the effect playing), the power button and two presets, **Full** and **Night light** (10 %)
+- **Power**: what the light draws (*8.4 W*), under the tone while it is on — from `power_entity`, else found on the light's device (a smart plug, a relay or a bulb that measures its draw); a tap opens the sensor. On the mini card it is the last chip of the line, the tone shortened before it
 - **Colour temperature**: a slider over the light's own range, its gradient the colours of white from warm to cool (shown when the light has a colour temperature)
 - **Colours**: warm, neutral and cool white (with a colour temperature), six colours or your own (`colors`, with colour), and a last swatch opening the light's dialog for any colour
 - **Effects**: the light's own effects as chips (WLED, Hue, Govee, Tuya…), the playing one tinted
@@ -160,6 +161,7 @@ entity: light.christmas_tree
 | Option | Card | Type | Default | Description |
 |---|---|---|---|---|
 | `entity` | both | string | the first light found | A light, a light group, or the switch of a lamp |
+| `power_entity` | both | string | the power sensor of the light's device | A power sensor (`device_class: power`) shown while the light is on |
 | `entities` | both | list | | Several lights shown as one (instead of `entity`), each with its tile |
 | `title` | both | string | the light's name | Card title |
 | `show_title` | both | boolean | `true` | Show the title |
