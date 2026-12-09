@@ -3,6 +3,7 @@ import { LightCard } from "./card.js";
 
 export const lcSchema = (booleans) => (lang) => [
   { name: "entity", selector: { entity: { domain: ["light", "switch"] } } },
+  { name: "power_entity", selector: { entity: { domain: "sensor", device_class: "power" } } },
   { name: "entities", selector: { entity: { domain: "light", multiple: true } } },
   { name: "title", selector: { text: {} } },
   { name: "navigation_path", selector: { navigation: {} } },
@@ -16,7 +17,7 @@ export const lcSchema = (booleans) => (lang) => [
   ...rcAdvanced(LC_I18N, lang, "colors", "language"),
 ];
 
-export const LC_HELPERS = ["entity", "entities", "title", "scenes", "colors", "zoom", "language"];
+export const LC_HELPERS = ["entity", "power_entity", "entities", "title", "scenes", "colors", "zoom", "language"];
 
 export const LightCardEditor = rcEditor({
   card: LightCard,

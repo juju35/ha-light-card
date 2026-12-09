@@ -18,14 +18,16 @@ export class LightMiniCard extends rcMini(
   _drawMini(m) {
     const banner = this._config.illustration !== false;
     const night = banner && this._night();
-    if (!this._changed(["mini", m.state, m.level, m.color, m.kelvin, m.effect, m.parts, m.kind, m.name, m.sub, banner, night, this._dark()])) return;
-    const chip = (text, dim) => `<button class="r pill${dim ? " dim" : ""}" data-id="${rcEsc(m.id || "")}" title="${rcEsc(text)}"><span>${rcEsc(text)}</span></button>`;
+    if (!this._changed(["mini", m.state, m.level, m.color, m.kelvin, m.effect, m.parts, m.kind, m.name, m.sub, m.power, banner, night, this._dark()])) return;
+    const chip = (text, dim, id = m.id, cls = "") => `<button class="r pill${dim ? " dim" : ""}${cls}" data-id="${rcEsc(id || "")}" title="${rcEsc(text)}"><span>${rcEsc(text)}</span></button>`;
     const rest = m.state === "on" ? [m.members.length && m.caps.dim ? this._pct(m.level) : null, this._tone(m) || null].filter(Boolean) : [];
+    // The power, last chip of the line; a tap opens the power sensor.
+    const watts = this._powerOn(m) ? chip(m.power, true, m.powerId, " pw-chip") : "";
     const status = m.none ? "" : this._status(m);
     if (banner) {
       const c = this._config;
       rcMorph(this.shadowRoot, `<style>${RC_BASE_STYLES}${this.constructor.styles}</style>
-        <ha-card class="lvl-${m.state} bn">${this._banner(m, rest.length ? `<div class="rs">${rest.map((t) => chip(t, true)).join("")}</div>` : m.sub ? `<div class="subt">${rcEsc(m.sub)}</div>` : "", night, status)}</ha-card>`);
+        <ha-card class="lvl-${m.state} bn">${this._banner(m, rest.length || watts ? `<div class="rs">${rest.map((t) => chip(t, true)).join("")}${watts}</div>` : m.sub ? `<div class="subt">${rcEsc(m.sub)}</div>` : "", night, status)}</ha-card>`);
       this._rewire();
       const root = this.shadowRoot;
       if (c.navigation_path) rcBindNav(root.querySelector(".head"), c.navigation_path, this._on);
@@ -34,7 +36,7 @@ export class LightMiniCard extends rcMini(
       this._fitPill();
       return;
     }
-    const chips = [status, ...rest].map((t, i) => chip(t, i > 0)).join("");
+    const chips = [status, ...rest].map((t, i) => chip(t, i > 0)).join("") + watts;
     this._paintMini({ level: m.state, icon: this._icon(m), status: "", chips });
     const title = this.shadowRoot.querySelector(".mini .title");
     if (title) title.textContent = m.name;

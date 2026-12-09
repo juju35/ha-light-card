@@ -9,7 +9,7 @@ const rgb = (bri, c, effect) => ({ brightness: Math.round(bri * 2.55), color_mod
 
 // Each scene: the light(s) and the card's options.
 const SCENES = {
-  floor: { area: "Living room", lights: { "light.floor_lamp": ["on", "Floor lamp", { ...COLOR, ...warm(70) }] }, config: { scenes: ["scene.relax", "scene.reading"] } },
+  floor: { area: "Living room", lights: { "light.floor_lamp": ["on", "Floor lamp", { ...COLOR, ...warm(70) }] }, power: 8.4, config: { scenes: ["scene.relax", "scene.reading"] } },
   pendants: {
     area: "Dining room",
     lights: {
@@ -50,6 +50,14 @@ export const setup = (s) => {
   states["scene.reading"] = st("scene.reading", "unknown", { friendly_name: "Reading" });
   const area = v.area.toLowerCase().replace(/\W/g, "_");
   const entities = Object.fromEntries(Object.keys(v.lights).map((id) => [id, { entity_id: id, area_id: area, platform: "hue" }]));
+  // A light that reports its draw: a power sensor on the light's device, found by the card.
+  if (v.power != null) {
+    const [id] = Object.keys(v.lights);
+    const sensor = id.replace("light.", "sensor.") + "_power";
+    entities[id].device_id = "lamp";
+    entities[sensor] = { entity_id: sensor, area_id: area, platform: "hue", device_id: "lamp" };
+    states[sensor] = st(sensor, String(v.power), { device_class: "power", unit_of_measurement: "W" });
+  }
   return {
     hass: {
       language: "en",

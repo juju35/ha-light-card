@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 - 2026-12-09
+
+### Features
+- **Power** (#28): the power the light draws (*8.4 W*) while it is on — under the tone on the full card, as the last chip of the line on the mini card (the tone shortened before it so the power always shows); a tap opens the sensor. It comes from `power_entity` (also in the visual editors), else from the power sensor of the light's device when it has only one (a smart plug, a relay or a bulb that measures its draw)
+
 ## 1.0.9 - 2026-12-03
 
 ### Fixes
