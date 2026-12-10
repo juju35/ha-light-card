@@ -46,6 +46,19 @@ export const lcRgb = (hex) => [0, 1, 2].map((i) => Number.parseInt(hex.slice(1 +
 
 // The status pill's place (the same rule on every ha-* card): beside the title when the whole title and the pill's
 // whole label fit there, else under the subtitle, else its dot alone on the title row.
+// A text's whole width (px, fractional), cut or not: its text measured by a range, which neither the ellipsis nor the
+// box clips — scrollWidth and clientWidth are whole pixels, so a text cut by less than one went unseen.
+export const lcTextWidth = (el) => {
+  let w = 0;
+  try {
+    const range = el.ownerDocument.createRange();
+    range.selectNodeContents(el);
+    w = range.getBoundingClientRect().width;
+  } catch {
+    // No range (an old engine): the box's measures below.
+  }
+  return Math.max(w, el.scrollWidth > el.clientWidth ? el.scrollWidth : el.getBoundingClientRect().width);
+};
 export const lcPlacePill = (head, row, ground) => {
   if (!head) return;
   head.removeAttribute("data-wrap");
@@ -55,13 +68,13 @@ export const lcPlacePill = (head, row, ground) => {
   if (!text?.getBoundingClientRect || text.getBoundingClientRect().width <= 1) return;
   const name = row.querySelector(".title");
   const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-  const title = name ? (name.scrollWidth > name.clientWidth ? name.scrollWidth : name.getBoundingClientRect().width) + gap : 0;
-  if (title + pill.getBoundingClientRect().width <= row.getBoundingClientRect().width + 0.5) return;
+  const title = name ? lcTextWidth(name) + gap : 0;
+  if (title + pill.getBoundingClientRect().width <= row.getBoundingClientRect().width + 0.05) return;
   head.setAttribute("data-wrap", "");
   const box = row.parentElement.getBoundingClientRect();
   const frame = head.getBoundingClientRect();
   const out = ground && (box.bottom > ground.getBoundingClientRect().top + 0.5 || box.top < frame.top - 0.5);
-  if (text.scrollWidth > text.clientWidth + 0.5 || out) {
+  if (lcTextWidth(text) > text.getBoundingClientRect().width + 0.05 || out) {
     head.removeAttribute("data-wrap");
     head.setAttribute("data-dot", "");
   }
