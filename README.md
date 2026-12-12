@@ -166,6 +166,8 @@ entity: light.christmas_tree
 | `title` | both | string | the light's name | Card title |
 | `show_title` | both | boolean | `true` | Show the title |
 | `navigation_path` | both | string | | A tap on the header opens this dashboard path |
+| `tap_action` | both | action | `toggle` | What a tap on the light does (the fixture on the full card, the banner on the mini card), as on a tile: `toggle`, `more-info`, `none`, `navigate`, `perform-action`… |
+| `hold_action` | mini | action | `more-info` | What a long press on the mini card does |
 | `kind` | both | string | `auto` | The fixture (see the table above); `auto` finds it from the name |
 | `scenes` | both | list | | Scenes recalled from the card |
 | `colors` | both | list | six colours | Advanced (YAML): favourite colours, as `#rrggbb` or `[r, g, b]` (up to 8) |

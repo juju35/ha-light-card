@@ -33,6 +33,9 @@ export const fakeNode = () => ({
     this.attrs ||= {};
     this.attrs[name] = value;
   },
+  removeAttribute(name) {
+    if (this.attrs) delete this.attrs[name];
+  },
 });
 
 export const load = () => {

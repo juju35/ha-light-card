@@ -302,3 +302,33 @@ test("the editor sets its schema and labels again once the language's translatio
     for (const [t, fr] of saved) Object.assign(t.fr, fr);
   }
 });
+
+test("tap_action / hold_action: toggle and dialog by default, none, another action handed to Home Assistant (#32)", () => {
+  const press = (card, hold) => {
+    const zone = card._nodes[".banner"];
+    zone.listeners.pointerdown({ button: 0, clientX: 0, clientY: 0, target: zone });
+    if (hold) card._runAction("hold");
+    else zone.listeners.pointerup({ clientX: 0, clientY: 0, target: zone });
+  };
+  const hass = makeHass();
+  const def = make("light-mini-card", { ...LAMP, zoom: false }, hass);
+  press(def);
+  assert.deepEqual(json(hass.calls.at(-1)), ["light", "toggle", { entity_id: "light.floor_lamp" }]);
+  assert.equal(def._nodes[".banner"].attrs.role, "switch");
+  // none: nothing called; the zone is a button, not a switch
+  const h2 = makeHass();
+  const none = make("light-mini-card", { ...LAMP, zoom: false, tap_action: { action: "none" } }, h2);
+  press(none);
+  assert.equal(h2.calls.length, 0);
+  assert.equal(none._nodes[".banner"].attrs.role, "button");
+  // navigate: handed to Home Assistant as a hass-action event
+  const h3 = makeHass();
+  const nav = make("light-mini-card", { ...LAMP, zoom: false, hold_action: { action: "navigate", navigation_path: "/lights" } }, h3);
+  const events = [];
+  nav.dispatchEvent = (ev) => events.push(ev);
+  press(nav, true);
+  assert.equal(events[0]?.type, "hass-action");
+  assert.equal(events[0].detail.action, "hold");
+  assert.equal(events[0].detail.config.hold_action.navigation_path, "/lights");
+  assert.equal(h3.calls.length, 0);
+});

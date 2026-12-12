@@ -359,6 +359,17 @@ export class LightCard extends RcCard {
   }
 
   // ── Actions ──
+  // tap_action / hold_action, Home Assistant's actions as on a tile: a tap switches the light, a hold opens its dialog
+  // (the defaults); `none` does nothing, any other action (navigate, perform-action, url…) is Home Assistant's own.
+  _runAction(kind) {
+    const m = this._items;
+    const a = this._config[`${kind}_action`] || { action: kind === "tap" ? "toggle" : "more-info" };
+    if (a.action === "none") return;
+    if (a.action === "toggle") return this._call("toggle");
+    if (a.action === "more-info") return rcMoreInfo(this, a.entity || m.id);
+    this.dispatchEvent(new CustomEvent("hass-action", { bubbles: true, composed: true, detail: { config: { entity: m.id, [`${kind}_action`]: a }, action: kind } }));
+  }
+
   _call(service, data = {}) {
     const m = this._items;
     const ids = m.single ? [m.id] : m.members.map((x) => x.id);
@@ -416,7 +427,7 @@ export class LightCard extends RcCard {
       this._dragging = false;
       fx.classList.remove("dragging");
       if (dragged && !cancelled) this._call("turn_on", { brightness_pct: Math.round(level * 100) });
-      else if (!dragged && !cancelled) this._call("toggle");
+      else if (!dragged && !cancelled) this._runAction("tap");
       this._sig = null;
       this._released(!dragged);
       ev?.stopPropagation?.();
@@ -426,7 +437,7 @@ export class LightCard extends RcCard {
     fx.addEventListener("keydown", (ev) => {
       if (ev.key === "Enter" || ev.key === " ") {
         ev.preventDefault();
-        if (!ev.repeat) this._call("toggle");
+        if (!ev.repeat) this._runAction("tap");
         return;
       }
       const step = { ArrowUp: 10, ArrowRight: 10, ArrowDown: -10, ArrowLeft: -10 }[ev.key];

@@ -43,20 +43,24 @@ export class LightMiniCard extends rcMini(
     this._bindToggle(this.shadowRoot.querySelector(this._config.navigation_path ? ".mini .badge" : ".mini"), m);
   }
 
-  // A tap on the compact view switches the light, a hold opens its dialog, like the full card's fixture; its buttons
+  // A tap on the compact view switches the light, a hold opens its dialog (tap_action / hold_action), like the full
+  // card's fixture; its buttons
   // (the tone chip, the zoom) keep their own click. With `navigation_path` the header opens the path, so only the
   // badge switches the light (its click does not reach the header).
   _bindToggle(zone, m) {
     if (!zone || m.none || m.state === "offline") return;
     zone.classList.add("tap");
-    zone.setAttribute("role", "switch");
+    // A switch while a tap switches the light (the default), else a button
+    const toggles = (this._config.tap_action?.action ?? "toggle") === "toggle";
+    zone.setAttribute("role", toggles ? "switch" : "button");
     zone.setAttribute("tabindex", "0");
-    zone.setAttribute("aria-checked", String(m.state === "on"));
+    if (toggles) zone.setAttribute("aria-checked", String(m.state === "on"));
+    else zone.removeAttribute("aria-checked");
     zone.setAttribute("aria-label", m.name);
     if (this._config.navigation_path) zone.addEventListener("click", (ev) => ev.stopPropagation(), this._on);
     this._bindPress(zone, {
-      onTap: () => this._call("toggle"),
-      onHold: () => rcMoreInfo(this, m.id),
+      onTap: () => this._runAction("tap"),
+      onHold: () => this._runAction("hold"),
       skip: (ev) => ev.target !== zone && !!ev.target.closest?.("button"),
     });
   }

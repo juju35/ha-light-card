@@ -7,6 +7,8 @@ export const lcSchema = (booleans) => (lang) => [
   { name: "entities", selector: { entity: { domain: "light", multiple: true } } },
   { name: "title", selector: { text: {} } },
   { name: "navigation_path", selector: { navigation: {} } },
+  { name: "tap_action", selector: { ui_action: { default_action: "toggle" } } },
+  { name: "hold_action", selector: { ui_action: { default_action: "more-info" } } },
   { name: "kind", selector: { select: { mode: "dropdown", options: ["auto", ...LC_KINDS].map((value) => ({ value, label: rcT(LC_I18N, lang, `k_${value}`) })) } } },
   { name: "scenes", selector: { entity: { domain: "scene", multiple: true } } },
   ...rcBooleans(...booleans),
@@ -17,7 +19,7 @@ export const lcSchema = (booleans) => (lang) => [
   ...rcAdvanced(LC_I18N, lang, "colors", "language"),
 ];
 
-export const LC_HELPERS = ["entity", "power_entity", "entities", "title", "scenes", "colors", "zoom", "language"];
+export const LC_HELPERS = ["tap_action", "hold_action", "entity", "power_entity", "entities", "title", "scenes", "colors", "zoom", "language"];
 
 export const LightCardEditor = rcEditor({
   card: LightCard,
