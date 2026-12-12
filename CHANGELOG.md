@@ -5,6 +5,11 @@
 ### Features
 - **What a tap does** (`tap_action`, `hold_action`): Home Assistant's actions, as on a tile — a tap on the light (the fixture on the full card, the banner on the mini card) switches it by default, a long press on the mini card opens its dialog; `more-info`, `none`, `navigate`, `perform-action`… instead, in YAML or in the visual editor (#32).
 
+## 1.1.3 - 2026-12-12
+
+### Fixes
+- **Light Mini Card, classic header** (`illustration: false`): back in the compact view, the *Back to the compact view* button of the expanded card no longer stays beside the *Show the full card* one — a single expand / collapse button, top right (#31).
+
 ## 1.1.2 - 2026-12-12
 
 ### Fixes
