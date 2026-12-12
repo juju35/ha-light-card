@@ -562,14 +562,17 @@ export class LightCard extends RcCard {
     .sw0 { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
     .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .pw, .gb, .sw, .chip, .mt { all: unset; box-sizing: border-box; cursor: pointer; }
+    /* No filled button (ha-* charter): outlined on a see-through face; on, the light's colour as outline and icon. */
     .pw { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: var(--secondary-text-color);
-          background: var(--secondary-background-color, rgba(127,127,127,.12)); }
-    .pw.on { color: color-mix(in srgb, var(--c) 75%, var(--primary-text-color, #212121)); background: color-mix(in srgb, var(--c) 18%, transparent); }
-    .pw:hover { background: color-mix(in srgb, var(--c) 26%, transparent); }
+          background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+    .pw.on { color: color-mix(in srgb, var(--c) 75%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, var(--c) 60%, transparent); }
+    .pw:hover, .gb:hover, .chip:hover { background: color-mix(in srgb, var(--c) 8%, transparent); border-color: color-mix(in srgb, var(--c) 40%, transparent); }
+    .pw.on:hover, .gb.on:hover, .chip.on:hover { border-color: color-mix(in srgb, var(--c) 60%, transparent); }
     .pw svg { width: 24px; height: 24px; }
     .gb { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500;
-          color: var(--primary-text-color); background: var(--secondary-background-color, rgba(127,127,127,.1)); }
-    .gb.on { color: color-mix(in srgb, var(--c) 50%, var(--primary-text-color, #212121)); background: color-mix(in srgb, var(--c) 16%, transparent); }
+          color: var(--primary-text-color); background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+    .gb.on, .chip.on { color: color-mix(in srgb, var(--c) 40%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, var(--c) 60%, transparent); }
+    .gb.on svg, .chip.on svg { color: color-mix(in srgb, var(--c) 75%, var(--primary-text-color, #212121)); }
     .gb svg { width: 16px; height: 16px; }
     .pw:focus-visible, .gb:focus-visible, .sw:focus-visible, .chip:focus-visible, .mt:focus-visible, .ct:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
     /* A narrow card: the fixture smaller, the presets under it. */
@@ -588,15 +591,14 @@ export class LightCard extends RcCard {
                background: conic-gradient(#ef5350, #ffca28, #66bb6a, #42a5f5, #ab47bc, #ef5350); }
     .sw.more svg { width: 16px; height: 16px; color: #fff; filter: drop-shadow(0 0 1px rgba(0,0,0,.6)); }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .chip { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; max-width: 100%; padding: 0 12px; border-radius: 16px; font-size: 13px;
-            color: var(--primary-text-color); background: var(--secondary-background-color, rgba(127,127,127,.1)); }
-    .chip.on { color: color-mix(in srgb, var(--c) 50%, var(--primary-text-color, #212121)); background: color-mix(in srgb, var(--c) 16%, transparent); }
+    .chip { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; max-width: 100%; padding: 0 12px; border-radius: 18px; font-size: 13px;
+            font-weight: 500; color: var(--primary-text-color); background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
     .chip svg { width: 14px; height: 14px; flex: none; }
     .chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* The lights of a group: their fixture, name and brightness. */
     .grid { margin-top: 8px; gap: 8px; }
     .mh { grid-column: 1 / -1; margin-top: 6px; }
-    .mt { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 10px; border-radius: 12px;
+    .mt { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 10px; border-radius: 10px;
           background: var(--secondary-background-color, rgba(127,127,127,.08)); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
     .mt svg { width: 40px; height: 40px; overflow: visible; }
     .mn { max-width: 100%; font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

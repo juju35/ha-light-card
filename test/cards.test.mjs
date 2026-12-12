@@ -278,3 +278,27 @@ test("colour temperature from the keyboard: the steps add up and are sent once, 
   assert.equal(hass.calls.length, before + 1);
   assert.deepEqual(json(hass.calls.at(-1)), ["light", "turn_on", { entity_id: "light.floor_lamp", color_temp_kelvin: 3450 }]);
 });
+
+test("the editor sets its schema and labels again once the language's translations are in", () => {
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const saved = [lc.RC_I18N, lc.LC_I18N].map((t) => [t, { ...t.fr }]);
+  for (const [t] of saved) for (const k of Object.keys(t.fr)) t.fr[k] = t.en[k] ?? t.fr[k];
+  try {
+    const ed = new (lc.customElements.get("light-card-editor"))();
+    ed.appendChild = () => {};
+    const config = { type: "custom:light-card", ...LAMP, language: "fr" };
+    ed.setConfig(config);
+    ed.hass = makeHass();
+    const form = ed._form;
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "show_title" }), lc.RC_I18N.en.ed_show_title ?? lc.LC_I18N.en.ed_show_title);
+    for (const [t, fr] of saved) Object.assign(t.fr, fr);
+    // The redraw the translations loader asks for once the file is in.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.equal(form.computeLabel({ name: "show_title" }), "Afficher le titre");
+  } finally {
+    for (const [t, fr] of saved) Object.assign(t.fr, fr);
+  }
+});
