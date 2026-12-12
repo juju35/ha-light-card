@@ -158,3 +158,50 @@ test("status pill: a title cut by less than a pixel sends it under the subtitle"
   await page.close();
   assert.deepEqual(failures, []);
 });
+
+test("mini card: one zoom button after zooming in and back, in the header, with the compact title (#31)", { skip: !browser && "no Chromium or no build" }, async () => {
+  const page = await harness.openServedPage(browser, { theme: "light", width: 400 });
+  try {
+    for (const ill of [true, false]) {
+      const { hass, config } = mock.setup({ scene: "floor", theme: "light", config: { animations: false, ...(ill ? {} : { illustration: false }) } });
+      const out = await page.evaluate(
+        async ({ hass, config }) => {
+          const frames = (n) => new Promise((r) => {
+            const step = () => (n-- > 0 ? requestAnimationFrame(step) : r());
+            step();
+          });
+          const root = document.getElementById("root");
+          root.innerHTML = "";
+          const el = document.createElement("light-mini-card");
+          el.setConfig({ type: "custom:light-mini-card", ...config });
+          el.hass = { ...hass, themes: { darkMode: false }, callService: async () => {} };
+          root.appendChild(el);
+          await frames(2);
+          const zooms = () => [...el.shadowRoot.querySelectorAll(".zoom")].map((z) => `${z.parentNode.classList.contains("head") ? "head" : "elsewhere"}: ${z.title}`);
+          const click = () => el.shadowRoot.querySelector(".zoom").dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true, detail: 1 }));
+          click();
+          await frames(4);
+          const zoomed = zooms();
+          click();
+          await frames(4);
+          const back = zooms();
+          click();
+          await frames(4);
+          // Back with a click elsewhere on the page
+          document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, composed: true }));
+          document.body.dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true }));
+          await frames(4);
+          return { zoomed, back, outside: zooms(), compact: el._zoomed === false };
+        },
+        { hass, config },
+      );
+      const label = ill ? "banner" : "classic header";
+      assert.deepEqual(out.zoomed, ["head: Back to the compact view"], label);
+      assert.deepEqual(out.back, ["head: Show the full card"], label);
+      assert.ok(out.compact, `${label}: folded by a click elsewhere`);
+      assert.deepEqual(out.outside, ["head: Show the full card"], label);
+    }
+  } finally {
+    await page.close();
+  }
+});

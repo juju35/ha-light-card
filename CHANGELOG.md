@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3 - 2026-12-12
+
+### Fixes
+- **Light Mini Card, classic header** (`illustration: false`): back in the compact view, the *Back to the compact view* button of the expanded card no longer stays beside the *Show the full card* one — a single expand / collapse button, top right (#31).
+
 ## 1.1.2 - 2026-12-12
 
 ### Fixes

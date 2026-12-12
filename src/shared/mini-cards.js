@@ -98,6 +98,10 @@ export const rcMini = (Base, tag, styles, { alertsOnly = false } = {}) =>
     // keyboard focus (Enter / Space: no click count) on the button that replaced this one.
     _addZoom() {
       const head = this._config.zoom && this.shadowRoot.querySelector(".head");
+      // A button left by the other view (the in-place redraw keeps the nodes the script added where they were: from
+      // the full card's header to a node of the compact view that is not its header) goes: one button only (#31).
+      for (const old of this.shadowRoot.querySelectorAll?.(".zoom[data-rc-own]") || [])
+        if (old.nodeType === 1 && old.parentNode !== head) old.remove();
       // Kept from the previous drawing (data-rc-own): brought up to date, or dropped when the option is off.
       const found = this.shadowRoot.querySelector(".head > .zoom");
       const kept = found?.nodeType === 1 ? found : null;
