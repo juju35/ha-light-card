@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 - 2026-12-22
+
+### Fixes
+- **A group of lights** (a light group or `entities`): a tap on the card now turns all its lights off when at least one is on, and all of them on when they are all off, instead of toggling each light on its own — one light on and the others off used to swap around. The full card's fixture and the mini card's banner both follow it.
+
 ## 1.3.0 - 2026-12-22
 
 ### Features

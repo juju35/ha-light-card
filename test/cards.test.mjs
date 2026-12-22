@@ -196,7 +196,7 @@ test("mini card: a tap switches the light, a hold opens its dialog, its buttons 
     zone.listeners.pointerup({ clientX: 0, clientY: 0, target });
   };
   press(zone);
-  assert.deepEqual(json(hass.calls.at(-1)), ["light", "toggle", { entity_id: "light.floor_lamp" }]);
+  assert.deepEqual(json(hass.calls.at(-1)), ["light", "turn_off", { entity_id: "light.floor_lamp" }]);
   const before = hass.calls.length;
   press({ closest: (s) => (s === "button" ? {} : null) });
   assert.equal(hass.calls.length, before);
@@ -205,7 +205,7 @@ test("mini card: a tap switches the light, a hold opens its dialog, its buttons 
   // A switch too (the tree on a plug), and the classic two-line mini card.
   const sw = make("light-mini-card", { entity: "switch.reading_lamp", kind: "desk", illustration: false }, hass);
   sw._nodes[".mini"].listeners.keydown({ key: " ", target: sw._nodes[".mini"], preventDefault() {} });
-  assert.deepEqual(json(hass.calls.at(-1)), ["homeassistant", "toggle", { entity_id: "switch.reading_lamp" }]);
+  assert.deepEqual(json(hass.calls.at(-1)), ["homeassistant", "turn_on", { entity_id: "switch.reading_lamp" }]);
   // With navigation_path, the header navigates: only the badge switches the light.
   const nav = make("light-mini-card", { ...LAMP, navigation_path: "/lights" }, hass);
   assert.equal(nav._nodes[".banner"]?.attrs, undefined);
@@ -213,6 +213,36 @@ test("mini card: a tap switches the light, a hold opens its dialog, its buttons 
   // Unavailable: nothing to switch.
   const gone = make("light-mini-card", LAMP, makeHass({ lamp: "unavailable" }));
   assert.equal(gone._nodes[".banner"]?.attrs, undefined);
+});
+
+test("mini card: a tap turns every light of a group off when any is on, all on when all are off", () => {
+  const tap = (zone) => {
+    zone.listeners.pointerdown({ button: 0, clientX: 0, clientY: 0, target: zone });
+    zone.listeners.pointerup({ clientX: 0, clientY: 0, target: zone });
+  };
+  const ids = ["light.dining_left", "light.dining_center", "light.dining_right"];
+  const config = { entity: "light.dining_pendants", entities: ids, zoom: false };
+  const hass = makeHass();
+  const card = make("light-mini-card", config, hass);
+  tap(card._nodes[".banner"]);
+  assert.deepEqual(json(hass.calls.at(-1)), ["light", "turn_off", { entity_id: ids }]);
+  assert.equal(card._nodes[".banner"].attrs["aria-checked"], "true");
+  // All off: every light turns on.
+  const off = makeHass();
+  for (const id of ["light.dining_pendants", ...ids]) off.states[id] = { ...off.states[id], state: "off" };
+  const offCard = make("light-mini-card", config, off);
+  tap(offCard._nodes[".banner"]);
+  assert.deepEqual(json(off.calls.at(-1)), ["light", "turn_on", { entity_id: ids }]);
+  assert.equal(offCard._nodes[".banner"].attrs["aria-checked"], "false");
+});
+
+test("full card: a tap on a group's fixture turns all its lights off when any is on", () => {
+  const hass = makeHass();
+  const card = make("light-card", { entity: "light.dining_pendants" }, hass);
+  const fx = card._nodes[".fx"];
+  fx.listeners.pointerdown({ button: 0, clientY: 100 });
+  fx.listeners.pointerup({ clientY: 100 });
+  assert.deepEqual(json(hass.calls.at(-1)), ["light", "turn_off", { entity_id: "light.dining_pendants" }]);
 });
 
 test("translations: every language has every key of English, with the same placeholders", () => {
@@ -309,7 +339,7 @@ test("the editor sets its schema and labels again once the language's translatio
   }
 });
 
-test("tap_action / hold_action: toggle and dialog by default, none, another action handed to Home Assistant (#32)", () => {
+test("tap_action / hold_action: on/off and dialog by default, none, another action handed to Home Assistant (#32)", () => {
   const press = (card, hold) => {
     const zone = card._nodes[".banner"];
     zone.listeners.pointerdown({ button: 0, clientX: 0, clientY: 0, target: zone });
@@ -319,7 +349,7 @@ test("tap_action / hold_action: toggle and dialog by default, none, another acti
   const hass = makeHass();
   const def = make("light-mini-card", { ...LAMP, zoom: false }, hass);
   press(def);
-  assert.deepEqual(json(hass.calls.at(-1)), ["light", "toggle", { entity_id: "light.floor_lamp" }]);
+  assert.deepEqual(json(hass.calls.at(-1)), ["light", "turn_off", { entity_id: "light.floor_lamp" }]);
   assert.equal(def._nodes[".banner"].attrs.role, "switch");
   // none: nothing called; the zone is a button, not a switch
   const h2 = makeHass();

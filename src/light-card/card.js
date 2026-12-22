@@ -365,7 +365,8 @@ export class LightCard extends RcCard {
     const m = this._items;
     const a = this._config[`${kind}_action`] || { action: kind === "tap" ? "toggle" : "more-info" };
     if (a.action === "none") return;
-    if (a.action === "toggle") return this._call("toggle");
+    // All the light's lights together: off when any is on, on when they are all off.
+    if (a.action === "toggle") return this._call(m.state === "on" ? "turn_off" : "turn_on");
     if (a.action === "more-info") return rcMoreInfo(this, a.entity || m.id);
     this.dispatchEvent(new CustomEvent("hass-action", { bubbles: true, composed: true, detail: { config: { entity: m.id, [`${kind}_action`]: a }, action: kind } }));
   }

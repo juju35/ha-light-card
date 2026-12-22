@@ -74,7 +74,7 @@ The fixture is found from the name (in any of the card's languages: *Floor lamp*
 
 ### Light mini
 
-`custom:light-mini-card` — The light on the same 90 px illustrated banner (two lines with `illustration: false`): the state as the status pill after the name, then the tone (*2,700 K · Warm white*, the effect) as a chip. **Tap** the banner to switch the light, **hold** it for its dialog (with `navigation_path`, the header opens the path and the badge switches the light). The **zoom** button (top right) opens the full card in place, a click anywhere else folds it back (`zoom: false` removes the button).
+`custom:light-mini-card` — The light on the same 90 px illustrated banner (two lines with `illustration: false`): the state as the status pill after the name, then the tone (*2,700 K · Warm white*, the effect) as a chip. **Tap** the banner to switch the light — all its lights together: off when any is on, on when all are off — **hold** it for its dialog (with `navigation_path`, the header opens the path and the badge switches the light). The **zoom** button (top right) opens the full card in place, a click anywhere else folds it back (`zoom: false` removes the button).
 
 ## Supported integrations
 
@@ -166,7 +166,7 @@ entity: light.christmas_tree
 | `title` | both | string | the light's name | Card title |
 | `show_title` | both | boolean | `true` | Show the title |
 | `navigation_path` | both | string | | A tap on the header opens this dashboard path |
-| `tap_action` | both | action | `toggle` | What a tap on the light does (the fixture on the full card, the banner on the mini card), as on a tile: `toggle`, `more-info`, `none`, `navigate`, `perform-action`… |
+| `tap_action` | both | action | `toggle` | What a tap on the light does (the fixture on the full card, the banner on the mini card), as on a tile: `toggle` (all its lights together: off when any is on, on when all are off), `more-info`, `none`, `navigate`, `perform-action`… |
 | `hold_action` | mini | action | `more-info` | What a long press on the mini card does |
 | `kind` | both | string | `auto` | The fixture (see the table above); `auto` finds it from the name |
 | `scenes` | both | list | | Scenes recalled from the card |
@@ -222,7 +222,7 @@ entity: light.christmas_tree
 - **Light**: `entity`, else the first light of the home that dims (groups and hidden lights last), or the lights of `entities`
 - **What it can do**, from its supported colour modes: dimming (any mode but on/off), a colour temperature (`color_temp`, within its `min_color_temp_kelvin` – `max_color_temp_kelvin`), colours (`hs`, `xy`, `rgb`, `rgbw`, `rgbww`), and its `effect_list`
 - **Its colour**: the RGB it reports, else the colour of its colour temperature (black body), else a warm white
-- **Actions**: `light.turn_on` with `brightness_pct`, `color_temp_kelvin`, `rgb_color` or `effect`, `light.turn_off`, `light.toggle` (on every light of `entities` at once), `homeassistant.toggle` for a group's tile or a lamp on a switch, `scene.turn_on`; nothing else
+- **Actions**: `light.turn_on` with `brightness_pct`, `color_temp_kelvin`, `rgb_color` or `effect`, `light.turn_off`, `light.turn_on` / `light.turn_off` (every light of `entities` at once: off when any is on, on when all are off), `homeassistant.turn_on` / `homeassistant.turn_off` for a lamp on a switch, `homeassistant.toggle` for a group's tile, `scene.turn_on`; nothing else
 
 ## Development
 
