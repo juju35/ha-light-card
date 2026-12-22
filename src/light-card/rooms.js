@@ -10,6 +10,18 @@ export const LC_WALLS = {
   garden: ["#d6ebfa", "#132443"],
   window: ["#efe9e1", "#24211e"],
 };
+// The living room's sofa, seen from the front: back, two seat cushions, arms, throw pillows and wooden feet.
+const lcSofa = (night) => {
+  const [back, seat, arm, line, foot, warm, pale] = night
+    ? ["#3f5147", "#506558", "#485b4f", "#2c3a32", "#5a4030", "#96683a", "#9a9384"]
+    : ["#7d9c89", "#9dbba8", "#8dac98", "#668472", "#8a5a38", "#e0a458", "#f6efe2"];
+  return `<path d="M55 76l-1 4h2.6l1-4zM92 76l1 4h-2.6l-1-4z" fill="${foot}"/>
+      <path d="M53 68V54q0-5 5-5h31q5 0 5 5v14z" fill="${back}"/><path d="M73.5 50v15" stroke="${line}" stroke-width=".8"/>
+      <path d="M52 69h43v7.5H52z" fill="${arm}"/><path d="M52 72.5h43" stroke="${line}" stroke-width=".6" opacity=".6"/>
+      <rect x="54.5" y="63.5" width="18.7" height="7" rx="2.2" fill="${seat}" stroke="${line}" stroke-width=".6"/><rect x="73.8" y="63.5" width="18.7" height="7" rx="2.2" fill="${seat}" stroke="${line}" stroke-width=".6"/>
+      <rect x="58.5" y="54.5" width="9.5" height="9.5" rx="2" fill="${warm}" transform="rotate(-9 63 59)"/><rect x="80" y="54.5" width="9.5" height="9.5" rx="2" fill="${pale}" transform="rotate(8 85 59)"/>
+      <path d="M49 77V63.5q0-3.5 3.5-3.5t3.5 3.5V77zM91 77V63.5q0-3.5 3.5-3.5t3.5 3.5V77z" fill="${arm}" stroke="${line}" stroke-width=".6"/>`;
+};
 export const lcRoom = (room, night) => {
   const wall = LC_WALLS[room][night ? 1 : 0];
   const pale = night ? "#3a3632" : "#ffffff";
@@ -17,7 +29,7 @@ export const lcRoom = (room, night) => {
   const moon = night ? '<circle cx="34" cy="16" r="5" fill="#e9e4c9"/><circle cx="36.5" cy="14.5" r="5" fill="#0d1a30"/>' : '<circle cx="34" cy="16" r="4" fill="#ffd166"/>';
   const back = {
     living: `<rect x="8" y="6" width="38" height="46" rx="2" fill="${sky}" stroke="${pale}" stroke-width="3"/><path d="M27 6v46M8 29h38" stroke="${pale}" stroke-width="2"/>${moon}
-      <rect x="54" y="52" width="40" height="22" rx="8" fill="${night ? "#4a5a50" : "#8fae9a"}"/><rect x="50" y="46" width="10" height="28" rx="5" fill="${night ? "#3f4d44" : "#7f9c8a"}"/>`,
+      ${lcSofa(night)}`,
     dining: `<rect x="10" y="10" width="30" height="24" rx="2" fill="${pale}" stroke="${night ? "#4a4540" : "#d9cbb5"}"/><path d="M14 30l7-9 5 5 4-3 6 7z" fill="${night ? "#5a5248" : "#d8c3a0"}"/>
       <rect x="106" y="58" width="68" height="4" rx="1" fill="${night ? "#5a4636" : "#b98a5e"}"/><path d="M112 62v18M168 62v18" stroke="${night ? "#5a4636" : "#a57650"}" stroke-width="3"/>
       <path d="M94 80V52h10v28M186 80V52h-10v28" stroke="${night ? "#4a3a2c" : "#c49a6c"}" stroke-width="3" fill="none"/>`,
