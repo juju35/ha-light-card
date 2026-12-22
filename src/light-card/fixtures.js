@@ -79,12 +79,18 @@ export const lcFixture = (kind, { parts, uid, night, moving, framed = false }) =
         .map((a, j) => `M${ray(a, 6)}L${ray(a, j % 2 ? 9.2 : 8)}`)
         .join("");
       const glass = "M0 -5.5q4.6 3.4 4 7.6q-1.2 3.7-4 5q-2.8-1.3-4-5q-.6-4.2 4-7.600z";
+      const flash = "M0 -15L1.5 -1.5L13 0L1.5 1.5L0 15L-1.5 1.5L-13 0L-1.5 -1.5z";
       const bulbs = LC_TREE_BULBS.map(([x, y], k) => {
         const { on, color, level } = p(k);
         const c = multi ? LC_FESTIVE[k % LC_FESTIVE.length] : color;
-        return `<g transform="translate(${x} ${y}) scale(1.3)">${
+        // Scattered over the tree, a third of them twice as fast: each bulb swells, and a star of light flashes from it.
+        const dur = k % 3 ? LC_LOOP : LC_LOOP / 2;
+        const twinkle = (values, times) =>
+          moving ? `<animate attributeName="opacity" values="${values}" keyTimes="${times}" dur="${dur}s" begin="-${((((k * 7) % 20) / 20) * dur).toFixed(2)}s" repeatCount="indefinite"/>` : "";
+        const lv = `style="--lv:${level.toFixed(2)}"`;
+        return `<g transform="translate(${x} ${y}) scale(1.55)">${
           on
-            ? `<g><path class="glow" d="${rays}" stroke="${c}" stroke-width="1.3" stroke-linecap="round" style="--lv:${level.toFixed(2)}"/><path d="${glass}" fill="${c}"/><path d="M0 0v2" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>${lcTwinkle(moving, (k * LC_LOOP) / LC_TREE_BULBS.length)}</g>`
+            ? `<g><path class="glow" d="${rays}" stroke="${c}" stroke-width="1.5" stroke-linecap="round" ${lv}/><path d="${glass}" fill="${c}"/><path d="M0 0v2" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>${twinkle("1;.3;1", "0;.5;1")}</g><g opacity="${k % 3 ? 0 : 1}"><path class="glow" d="${flash}" fill="${lcMix(c, "#ffffff", 0.72)}" ${lv}/>${twinkle("1;0;0;1", "0;.22;.78;1")}</g>`
             : `<path d="${glass}" fill="#7d8790"/>`
         }</g>`;
       }).join("");

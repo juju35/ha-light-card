@@ -263,6 +263,8 @@ test("a Christmas tree on a switch: switched by a tap, its bulbs in many colours
   assert.match(card.shadowRoot.innerHTML, /role="switch"/);
   assert.match(card.shadowRoot.innerHTML, /fill="#ff5a5f"/);
   assert.match(card.shadowRoot.innerHTML, /class="glow" d="[^"]+" stroke="#ff5a5f"/);
+  assert.match(card.shadowRoot.innerHTML, /<animate attributeName="opacity"/);
+  assert.doesNotMatch(make("light-card", { entity: "switch.christmas_tree", animations: false }, hass).shadowRoot.innerHTML, /<animate /);
   const off = makeHass();
   off.states["switch.christmas_tree"] = { ...hass.states["switch.christmas_tree"], state: "off" };
   assert.doesNotMatch(make("light-card", { entity: "switch.christmas_tree" }, off).shadowRoot.innerHTML, /#ff5a5f|class="glow"/);

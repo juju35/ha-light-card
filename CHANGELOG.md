@@ -3,7 +3,7 @@
 ## 1.3.0 - 2026-12-22
 
 ### Features
-- **Christmas tree** redrawn in detail, on the mini card and the full card: a bushy fir with its tinsel, glass baubles and candy canes, a string of fairy lights wound around it, a faceted star and presents at its foot. Its fairy lights still follow the light — colour, brightness, effect, light by light in a group — and light the needles around them instead of a round halo.
+- **Christmas tree** redrawn in detail, on the mini card and the full card: a bushy fir with its tinsel, glass baubles and candy canes, a string of fairy lights wound around it, a faceted star and presents at its foot. Its fairy lights still follow the light — colour, brightness, effect, light by light in a group — and light the needles around them instead of a round halo; they sparkle in scattered order, a star of light flashing from each.
 - **Living room** of the illustrated header: a real sofa, with its back, seat cushions, arms, throw pillows and feet.
 
 ## 1.2.0 - 2026-12-12
