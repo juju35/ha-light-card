@@ -82,7 +82,7 @@ export const lcFixture = (kind, { parts, uid, night, moving, framed = false }) =
       const bulbs = LC_TREE_BULBS.map(([x, y], k) => {
         const { on, color, level } = p(k);
         const c = multi ? LC_FESTIVE[k % LC_FESTIVE.length] : color;
-        return `<g transform="translate(${x} ${y}) scale(1.6)">${
+        return `<g transform="translate(${x} ${y}) scale(1.3)">${
           on
             ? `<g><path class="glow" d="${rays}" stroke="${c}" stroke-width="1.3" stroke-linecap="round" style="--lv:${level.toFixed(2)}"/><path d="${glass}" fill="${c}"/><path d="M0 0v2" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>${lcTwinkle(moving, (k * LC_LOOP) / LC_TREE_BULBS.length)}</g>`
             : `<path d="${glass}" fill="#7d8790"/>`
@@ -90,7 +90,7 @@ export const lcFixture = (kind, { parts, uid, night, moving, framed = false }) =
       }).join("");
       const facets = ["M100 18L100 0L105.3 11.7ZM100 18L118 13L108.5 21.6ZM100 18L111.2 34L100 27.6ZM100 18L88.8 34L91.5 21.6ZM100 18L82 13L94.7 11.7Z", "M100 18L105.3 11.7L118 13ZM100 18L108.5 21.6L111.2 34ZM100 18L100 27.6L88.8 34ZM100 18L91.5 21.6L82 13ZM100 18L94.7 11.7L100 0Z"];
       const sparkles = p(0).on ? `<path class="glow" d="M80 0q.7 4.3 5 5q-4.3.7-5 5q-.7-4.3-5-5q4.3-.7 5-5zM121 2q.6 3.4 4 4q-3.4.6-4 4q-.6-3.4-4-4q3.4-.6 4-4zM118 27q.4 2.6 3 3q-2.6.4-3 3q-.4-2.6-3-3q2.6-.4 3-3z" fill="#ffd34d" style="--lv:${p(0).level.toFixed(2)}"/>` : "";
-      return `<g transform="translate(16.7 0) scale(.3333)"${parts.some((x) => x.on) ? "" : ' opacity=".6"'}>${lcTreeSvg(uid)}<path d="${LC_TREE_WIRE}" stroke="#05170b" stroke-width="4" stroke-linejoin="round" fill="none"/><path d="${LC_TREE_WIRE}" stroke="#a9cfae" stroke-width="1.5" stroke-linejoin="round" fill="none"/>${bulbs}${sparkles}<path d="M100 0L105.3 11.7L118 13L108.5 21.6L111.2 34L100 27.6L88.8 34L91.5 21.6L82 13L94.7 11.7Z" fill="${p(0).on ? "#ffd34d" : "#c9b48a"}" stroke="#a86f00" stroke-width=".8"/>
+      return `<g transform="translate(16.7 0) scale(.3333)"${parts.some((x) => x.on) ? "" : ' opacity=".6"'}>${lcTreeSvg(uid)}<path d="${LC_TREE_WIRE}" stroke="#05170b" stroke-width="3" stroke-linejoin="round" fill="none"/><path d="${LC_TREE_WIRE}" stroke="#a9cfae" stroke-width="1.1" stroke-linejoin="round" fill="none"/>${bulbs}${sparkles}<path d="M100 0L105.3 11.7L118 13L108.5 21.6L111.2 34L100 27.6L88.8 34L91.5 21.6L82 13L94.7 11.7Z" fill="${p(0).on ? "#ffd34d" : "#c9b48a"}" stroke="#a86f00" stroke-width=".8"/>
         <path d="${facets[0]}" fill="#ffffff" opacity=".35"/><path d="${facets[1]}" fill="#b07a00" opacity=".3"/></g>`;
     }
     case "garland": {
