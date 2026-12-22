@@ -262,6 +262,10 @@ test("a Christmas tree on a switch: switched by a tap, its bulbs in many colours
   assert.equal(m.parts[0].festive, true);
   assert.match(card.shadowRoot.innerHTML, /role="switch"/);
   assert.match(card.shadowRoot.innerHTML, /fill="#ff5a5f"/);
+  assert.match(card.shadowRoot.innerHTML, /class="glow" d="[^"]+" stroke="#ff5a5f"/);
+  const off = makeHass();
+  off.states["switch.christmas_tree"] = { ...hass.states["switch.christmas_tree"], state: "off" };
+  assert.doesNotMatch(make("light-card", { entity: "switch.christmas_tree" }, off).shadowRoot.innerHTML, /#ff5a5f|class="glow"/);
   click(card, ".pw");
   assert.deepEqual(json(hass.calls.at(-1)), ["homeassistant", "turn_off", { entity_id: "switch.christmas_tree" }]);
 });

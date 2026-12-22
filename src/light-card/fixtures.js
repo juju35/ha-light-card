@@ -3,6 +3,7 @@
 // one { on, color, level } per light it shows (a cluster's pendants, a garland's bulbs take them in turn). Its glows
 // carry the class `glow` and the variable --lv (the brightness, 0 to 1), so that the slider lights them up live.
 import { LC_FESTIVE, LC_LOOP, lcMix } from "./core.js";
+import { LC_TREE_BULBS, lcTreeSvg } from "./tree.js";
 
 export const lcGlow = (cx, cy, r, i, uid, part) =>
   part.on ? `<circle class="glow" cx="${cx}" cy="${cy}" r="${r}" fill="url(#lg${uid}-${i})" style="--lv:${part.level.toFixed(2)}"/>` : "";
@@ -71,29 +72,26 @@ export const lcFixture = (kind, { parts, uid, night, moving, framed = false }) =
         <rect x="38" y="58" width="22" height="14" rx="3" fill="${shade}" transform="rotate(-35 49 65)"/><ellipse cx="42" cy="58" rx="4" ry="7" fill="${lit(0, "#59616b")}" transform="rotate(-35 42 58)"/>
         <path d="M20 100q4-12 8 0M30 100q3-9 6 0M62 100q4-12 8 0M74 100q3-8 6 0" stroke="#5f9e55" stroke-width="2.4" fill="none"/>`;
     case "tree": {
-      const spots = [
-        [50, 18],
-        [42, 34],
-        [58, 38],
-        [34, 54],
-        [50, 50],
-        [66, 56],
-        [26, 74],
-        [42, 70],
-        [58, 74],
-        [74, 70],
-      ];
+      // 200 × 300, standing on the box's bottom. Its bulbs have no halo: rays in their colour light the needles around.
       const multi = parts.length > 1 || p(0).festive;
-      const bulbs = spots
-        .map(([x, y], k) => {
-          const on = p(k).on;
-          const c = multi ? LC_FESTIVE[k % LC_FESTIVE.length] : p(k).color;
-          return `<circle cx="${x}" cy="${y}" r="3" fill="${on ? c : "#c9d1d8"}">${on ? lcTwinkle(moving, (k * LC_LOOP) / spots.length) : ""}</circle>`;
-        })
+      const ray = (a, r) => `${(r * Math.cos(a)).toFixed(1)} ${(r * 1.1 * Math.sin(a)).toFixed(1)}`;
+      const rays = Array.from({ length: 9 }, (_, j) => (Math.PI * 2 * j) / 9 + 0.2)
+        .map((a, j) => `M${ray(a, 6)}L${ray(a, j % 2 ? 12.5 : 10.5)}`)
         .join("");
-      return `${lcGlow(50, 50, 50, 0, uid, p(0))}<path d="M50 6L74 40H64L84 64H72L92 84H8L28 64H16L36 40H26Z" fill="#2f7d4f" stroke="#256b42"/>
-        <path d="M36 40q14 8 28 0M28 64q22 10 44 0" stroke="#e8c96a" stroke-width="1" fill="none" opacity=".7"/>${bulbs}
-        <path d="M50 0l2.4 4.6h5l-4 3.4 1.6 5-5-3-5 3 1.6-5-4-3.4h5z" fill="${p(0).on ? "#ffc83d" : "#c9b48a"}"/><rect x="44" y="84" width="12" height="16" rx="2" fill="#a0522d"/>`;
+      const glass = "M0 -5.5q4.6 3.4 4 7.6q-1.2 3.7-4 5q-2.8-1.3-4-5q-.6-4.2 4-7.600z";
+      const bulbs = LC_TREE_BULBS.map(([x, y], k) => {
+        const { on, color, level } = p(k);
+        const c = multi ? LC_FESTIVE[k % LC_FESTIVE.length] : color;
+        return `<g transform="translate(${x} ${y})">${
+          on
+            ? `<g><path class="glow" d="${rays}" stroke="${c}" stroke-width="1.7" stroke-linecap="round" style="--lv:${level.toFixed(2)}"/><path d="${glass}" fill="${c}"/><path d="M0 0v2" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>${lcTwinkle(moving, (k * LC_LOOP) / LC_TREE_BULBS.length)}</g>`
+            : `<path d="${glass}" fill="#7d8790"/>`
+        }</g>`;
+      }).join("");
+      const facets = ["M100 18L100 0L105.3 11.7ZM100 18L118 13L108.5 21.6ZM100 18L111.2 34L100 27.6ZM100 18L88.8 34L91.5 21.6ZM100 18L82 13L94.7 11.7Z", "M100 18L105.3 11.7L118 13ZM100 18L108.5 21.6L111.2 34ZM100 18L100 27.6L88.8 34ZM100 18L91.5 21.6L82 13ZM100 18L94.7 11.7L100 0Z"];
+      const sparkles = p(0).on ? `<path class="glow" d="M80 0q.7 4.3 5 5q-4.3.7-5 5q-.7-4.3-5-5q4.3-.7 5-5zM121 2q.6 3.4 4 4q-3.4.6-4 4q-.6-3.4-4-4q3.4-.6 4-4zM118 27q.4 2.6 3 3q-2.6.4-3 3q-.4-2.6-3-3q2.6-.4 3-3z" fill="#ffd34d" style="--lv:${p(0).level.toFixed(2)}"/>` : "";
+      return `<g transform="translate(16.7 0) scale(.3333)"${parts.some((x) => x.on) ? "" : ' opacity=".6"'}>${lcTreeSvg(uid)}${bulbs}${sparkles}<path d="M100 0L105.3 11.7L118 13L108.5 21.6L111.2 34L100 27.6L88.8 34L91.5 21.6L82 13L94.7 11.7Z" fill="${p(0).on ? "#ffd34d" : "#c9b48a"}" stroke="#a86f00" stroke-width=".8"/>
+        <path d="${facets[0]}" fill="#ffffff" opacity=".35"/><path d="${facets[1]}" fill="#b07a00" opacity=".3"/></g>`;
     }
     case "garland": {
       const xs = [4, 15, 26, 37, 48, 59, 70, 81, 92];
