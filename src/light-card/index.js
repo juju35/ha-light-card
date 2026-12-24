@@ -3,7 +3,11 @@
 import "./core.js";
 import "./tree.js";
 import "./fixtures.js";
-import "./rooms.js";
+import "./scene-kit.js";
+import "./scene-furniture.js";
+import "./scene-fixtures.js";
+import "./banner-scene.js";
+import "./icons.js";
 import "./card.js";
 import "./editor.js";
 import "./mini-card.js";

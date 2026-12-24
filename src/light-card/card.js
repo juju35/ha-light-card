@@ -1,7 +1,8 @@
 // ── Card ─────────────────────────────────────────────────────────────────────
 import { LC_KIND_ICONS, LC_SEND_MS, LC_SWATCHES, lcClamp, lcParse, lcPlacePill, lcRgb } from "./core.js";
 import { lcDefs, lcFixture } from "./fixtures.js";
-import { LC_SVG, lcIcon, lcRoom, lcScene } from "./rooms.js";
+import { lcScene } from "./banner-scene.js";
+import { LC_SVG, lcIcon } from "./icons.js";
 
 export class LightCard extends RcCard {
   static tag = "light-card";
@@ -189,17 +190,16 @@ export class LightCard extends RcCard {
   _banner(m, sub, night, pill = "") {
     const c = this._config;
     const nav = c.navigation_path;
-    const dx = this._addZoom && c.zoom ? 16 : 0;
-    const room = LC_ROOM[m.kind] || "living";
     const chip = pill ? `<span class="bpill" title="${rcEsc(m.raw || pill)}" aria-label="${rcEsc(pill)}"><span class="bdot"></span><span class="bpt">${rcEsc(pill)}</span></span>` : "";
-    const scene = m.none ? lcRoom(room, night) : lcScene({ kind: m.kind, parts: m.parts, night, uid: `b${this._id()}`, animate: this._animate(), dx });
+    const label = rcEsc(`${m.name} · ${pill}`);
+    const scene = lcScene({ kind: m.kind, parts: m.none ? null : m.parts, night, uid: `b${this._id()}`, animate: this._animate(), label });
     return `
-      <div class="banner r-${room}${night ? " night" : ""}">
+      <div class="banner${night ? " night" : ""}">
+        ${scene}
         <div class="head${nav ? " nav" : ""}"${nav ? ' role="link" tabindex="0"' : ""}${m.sub ? ` title="${rcEsc(m.sub)}"` : ""}>
           <div class="badge"><ha-icon icon="${this._icon(m)}"></ha-icon></div>
           <div class="tt"><div class="trow"><div class="title">${rcEsc(m.name)}</div>${chip}</div>${sub}</div>
         </div>
-        <svg class="room" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="${rcEsc(`${m.name} · ${pill}`)}">${scene}</svg>
         <div class="ground"></div>
       </div>`;
   }
@@ -390,7 +390,7 @@ export class LightCard extends RcCard {
     if (knob) knob.style.bottom = `${pct}%`;
     const big = root.querySelector(".side .big");
     if (big) big.textContent = String(pct);
-    for (const g of root.querySelectorAll(".fx .glow")) g.style.setProperty("--lv", String(level));
+    for (const g of root.querySelectorAll(".fx .glow, .room .glow")) g.style.setProperty("--lv", String(level));
   }
 
   _bindFixture(root) {
@@ -619,16 +619,8 @@ export class LightCard extends RcCard {
     .mt.na { opacity: .6; }
     /* Illustrated header (banner): 90 px, the title on the room's wall, the fixture at the right, a 10 px ground strip. */
     .banner { position: relative; display: flex; height: 90px; margin: -12px -12px 0; overflow: hidden; background: #f3ece2;
-              --bt: #0d2a45; --bs: #3b5b78; --ic: color-mix(in srgb, var(--c) 85%, #10283f); --sw: min(200px, 56%); --gr: #b98a5e; --gl: #d4ab82; }
-    .banner.r-dining { background: #efe6da; }
-    .banner.r-desk { background: #eceef5; --gr: #8d6748; --gl: #b08560; }
-    .banner.r-garden { background: #d6ebfa; --gr: #7fb35c; --gl: #9ccc78; }
-    .banner.r-window { background: #efe9e1; }
-    .banner.night { background: #272320; --bt: #fff; --bs: rgba(255,255,255,.78); --ic: color-mix(in srgb, var(--c) 72%, #fff); --gr: #4f3a28; --gl: #634a34; }
-    .banner.night.r-dining { background: #26221f; }
-    .banner.night.r-desk { background: #1d2333; --gr: #4a3626; --gl: #5d4632; }
-    .banner.night.r-garden { background: #132443; --gr: #2f4a2a; --gl: #3d5c37; }
-    .banner.night.r-window { background: #24211e; }
+              --bt: #17202c; --bs: #3f4b5b; --ic: color-mix(in srgb, var(--c) 85%, #10283f); --sw: 164px; }
+    .banner.night { background: #272320; --bt: #f2f5fa; --bs: #c3ccda; --ic: color-mix(in srgb, var(--c) 72%, #fff); }
     .lvl-off .banner, .lvl-offline .banner { --ic: #6b7680; }
     .lvl-off .banner.night, .lvl-offline .banner.night { --ic: #a7b0b8; }
     .banner .head { position: relative; z-index: 1; flex: 1; min-width: 0; height: 80px; box-sizing: border-box;
@@ -639,8 +631,11 @@ export class LightCard extends RcCard {
     .banner .title { color: var(--bt); }
     .banner .subt { color: var(--bs); font-size: 13px; }
     .banner .tt { min-width: 0; flex: 1 1 auto; }
-    .banner .room { position: absolute; right: 0; bottom: 10px; width: var(--sw); height: calc(80px * var(--sk, 1)); }
-    .banner .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--gr); box-shadow: inset 0 2px 0 var(--gl); }
+    /* The scene fills the banner; its fixture is smaller on a narrow card, still standing on the floor. The text keeps
+       clear of it (--sw). */
+    .banner .room { position: absolute; inset: 0; }
+    .banner .stage { transform: scale(var(--sk, 1)); transform-origin: 456px 80px; }
+    .banner .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; }
     .banner .zoom { position: absolute; z-index: 2; top: 5px; right: 5px; width: 24px; height: 24px; margin: 0; color: #33506b;
                     background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
     .banner.night .zoom { color: #fff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
@@ -673,10 +668,10 @@ export class LightCard extends RcCard {
       .trow > .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
     }
     ha-card.bn { padding: 0; }
-    ha-card.bn > .banner { margin: 0; --sw: min(200px, 46%); }
-    @container (max-width: 420px) { .banner, ha-card.bn > .banner { --sw: 150px; --sk: .75; } }
-    @container (max-width: 340px) { .banner, ha-card.bn > .banner { --sw: 112px; --sk: .62; } }
-    @container (max-width: 260px) { .banner, ha-card.bn > .banner { --sw: 70px; --sk: .5; } }
+    ha-card.bn > .banner { margin: 0; }
+    @container (max-width: 379px) { .banner { --sw: 142px; --sk: .85; } }
+    @container (max-width: 319px) { .banner { --sw: 112px; --sk: .68; } }
+    @container (max-width: 260px) { .banner { --sw: 78px; --sk: .5; } }
     .banner .rs { display: flex; flex-wrap: wrap; gap: 4px; height: 20px; margin: 3px 0 0 -2px; min-width: 0; overflow: hidden; }
     .banner .rs:has(.pw-chip) { flex-wrap: nowrap; }
     .rs .pw-chip { flex: none; }

@@ -79,7 +79,7 @@ test("full card: the fixture as the slider, the brightness, the tone, colour tem
   assert.equal(m.kind, "floor");
   assert.equal(Math.round(m.level * 100), 70);
   const html = card.shadowRoot.innerHTML;
-  assert.match(html, /class="banner r-living"/);
+  assert.match(html, /class="banner">\s*<svg class="room" width="100%"/);
   assert.match(html, /<span class="bpt">On · 70 %<\/span>/);
   assert.match(html, /<div class="fx dim" tabindex="0" role="slider"[^>]*aria-valuenow="70"/);
   assert.match(html, /<span class="big">70<\/span>/);
@@ -336,6 +336,28 @@ test("the editor sets its schema and labels again once the language's translatio
     assert.equal(form.computeLabel({ name: "show_title" }), "Afficher le titre");
   } finally {
     for (const [t, fr] of saved) Object.assign(t.fr, fr);
+  }
+});
+
+test("the banner draws every fixture with clean markup, its own ids, and lights only with the light", () => {
+  for (const kind of ["floor", "pendant", "cluster", "chandelier", "ceiling", "desk", "bulb", "filament", "strip", "garland", "tree", "spot"]) {
+    for (const dark of [false, true]) {
+      const [on, off] = ["on", "off"].map((state) => {
+        const h = makeHass();
+        h.themes = { darkMode: dark };
+        h.states["light.floor_lamp"] = { ...h.states["light.floor_lamp"], state };
+        return make("light-mini-card", { entity: "light.floor_lamp", kind }, h).shadowRoot.innerHTML;
+      });
+      for (const html of [on, off]) {
+        const room = html.slice(html.indexOf('<svg class="room"'), html.indexOf('class="ground"'));
+        assert.doesNotMatch(room, /undefined|NaN|null/, kind);
+        const ids = [...room.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+        assert.equal(new Set(ids).size, ids.length, kind);
+        for (const [, ref] of room.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(ref), `${kind}: ${ref}`);
+      }
+      assert.match(on, /class="glow"/, kind);
+      assert.doesNotMatch(off, /class="glow"/, kind);
+    }
   }
 });
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 - 2026-12-24
+
+### Features
+- **The light first** in the illustrated header: the fixture is larger, more detailed and in front, its room drawn quietly behind it on textured walls and floors.
+- The light fills the whole header in its own colour, as much as its brightness gives, live with the slider of the full card; switched off, the room goes dim. A cluster lights pendant by pendant, a garland and the Christmas tree bulb by bulb.
+- Each fixture has a place that suits it: a dining table under the pendants and the chandelier, a desk under the desk lamp, a bedroom for the filament bulb, a window for the garland, a garden for the spotlight.
+
 ## 1.3.1 - 2026-12-22
 
 ### Fixes
