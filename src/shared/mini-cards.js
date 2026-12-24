@@ -175,7 +175,7 @@ export const rcAdvanced = (i18n, lang, ...names) => [
 // while unset, and kept out of the YAML when left at it.
 // Entity lists the form edits with an entity picker (ids only): an item written `{ entity, name, icon }` in YAML shows as its entity,
 // and gets its name and icon back when the form changes the list (ha-room-card#77).
-export const RC_ENTITY_LISTS = ["include"];
+export const RC_ENTITY_LISTS = ["include", "entities"];
 export const rcListIds = (list) => (Array.isArray(list) ? list.map((e) => (typeof e === "string" ? e : e?.entity)).filter(Boolean) : list);
 export const rcListKeep = (ids, before) =>
   Array.isArray(ids) ? ids.map((id) => (Array.isArray(before) ? before.find((e) => typeof e === "object" && e?.entity === id) : undefined) ?? id) : ids;
