@@ -12,6 +12,14 @@ await shoot({
   shots: [...scenes, ...still("garden-night", { scene: "garden", night: true }), ...still("pendants-night", { scene: "pendants", night: true })],
   setup,
 });
+// The same pendant in other rooms (`room_type`): lc-room-kitchen, lc-room-nursery, lc-room-office, lc-room-cellar and
+// lc-room-none.
+await shoot({
+  prefix: "lc",
+  tag: "light-mini-card",
+  shots: ["kitchen", "nursery", "office", "cellar", "none"].flatMap((room_type) => still(`room-${room_type}`, { scene: "color", config: { kind: "pendant", room_type } })),
+  setup,
+});
 await shoot({
   prefix: "lc-mini",
   tag: "light-mini-card",

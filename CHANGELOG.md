@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 - 2026-12-24
+
+### Features
+- The light stands in **its room**: the header shows the wall, the floor and the furniture of the light's area, guessed from its name or icon, behind the fixture. The place used to follow the fixture alone: a pendant was in a dining room, even in a kitchen.
+- `room_type` (both cards, also in the visual editor) picks one of twenty-three rooms, or `none` for a neutral one. A light with no area, or one whose name tells nothing, keeps the place that suits its fixture; the garden spotlight always stays in the garden.
+
 ## 1.4.0 - 2026-12-24
 
 ### Features

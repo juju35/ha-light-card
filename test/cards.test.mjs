@@ -361,6 +361,46 @@ test("the banner draws every fixture with clean markup, its own ids, and lights 
   }
 });
 
+test("room_type: the light's area, the chosen room, the fixture's place when nothing tells it", () => {
+  const art = (config, name) => {
+    const h = makeHass();
+    h.entities = { ...h.entities, "light.floor_lamp": { entity_id: "light.floor_lamp", area_id: "a_room" } };
+    h.areas = name ? { a_room: { area_id: "a_room", name } } : {};
+    const card = make("light-mini-card", { ...LAMP, kind: "pendant", ...config }, h);
+    const { area } = card._model?.() ?? {};
+    return lc.lcRoomType(card._config, area ?? h.areas.a_room);
+  };
+  assert.equal(art({}, "Cuisine"), "kitchen");
+  assert.equal(art({ room_type: "attic" }, "Cuisine"), "attic");
+  assert.equal(art({ room_type: "none" }, "Cuisine"), "none");
+  assert.equal(art({}, "Zone 3"), null);
+  assert.equal(art({}, "Jardin"), null, "outdoors: the fixture's place");
+  assert.equal(art({}), null);
+  const h = makeHass();
+  h.entities = { ...h.entities, "light.floor_lamp": { entity_id: "light.floor_lamp", area_id: "a_room" } };
+  const drawn = ["Cuisine", "Chambre", "Zone 3"].map((name) => {
+    h.areas = { a_room: { area_id: "a_room", name } };
+    return make("light-card", LAMP, { ...h }).shadowRoot.innerHTML.match(/<svg class="room"[\s\S]*?class="ground"/)[0].replace(/b[a-z0-9]{6}/g, "");
+  });
+  assert.equal(new Set(drawn.map((s) => s.replace(/aria-label="[^"]*"/, ""))).size, 3, "the card draws its area's room");
+});
+
+test("every fixture stands in every room, clean markup, a picture for each; the spotlight stays in the garden", () => {
+  const part = { on: true, color: "#ffb35c", level: 0.8 };
+  for (const kind of lc.LC_KINDS)
+    for (const night of [false, true]) {
+      const drawn = [null, "none", ...lc.LC_ROOM_TYPES].map((room) => {
+        const svg = lc.lcScene({ kind, parts: [part, part], night, uid: "u", animate: false, label: "x", room });
+        assert.doesNotMatch(svg, /undefined|NaN|null/, `${kind} ${room}`);
+        const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+        assert.equal(new Set(ids).size, ids.length, `${kind} ${room}: ids`);
+        for (const [, ref] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(ref), `${kind} ${room}: ${ref}`);
+        return svg;
+      });
+      assert.equal(new Set(drawn).size, kind === "spot" ? 1 : drawn.length, kind);
+    }
+});
+
 test("tap_action / hold_action: on/off and dialog by default, none, another action handed to Home Assistant (#32)", () => {
   const press = (card, hold) => {
     const zone = card._nodes[".banner"];

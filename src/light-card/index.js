@@ -3,6 +3,7 @@
 import "./core.js";
 import "./tree.js";
 import "./fixtures.js";
+import "./scene-rooms.js";
 import "./scene-kit.js";
 import "./scene-furniture.js";
 import "./scene-fixtures.js";
