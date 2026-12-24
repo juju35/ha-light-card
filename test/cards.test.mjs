@@ -134,6 +134,35 @@ test("groups: a light group's members as tiles and as the cluster's pendants; a 
   assert.deepEqual(json(hass.calls.at(-1)), ["light", "turn_off", { entity_id: ["light.dining_left", "light.dining_right"] }]);
 });
 
+test("groups: a light of `entities` shows the name given to it", () => {
+  const entities = [{ entity: "light.dining_left", name: "Tree <20 m>" }, "light.dining_right", { entity: "light.dining_center" }];
+  const card = make("light-card", { entities, title: "Pendants", kind: "cluster" });
+  const [left, right, center] = card._items.members.map((x) => x.name);
+  assert.equal(left, "Tree <20 m>");
+  // Without a name of its own, the entity's: as in a plain list of ids.
+  const plain = make("light-card", { entities: entities.map((e) => e.entity || e), title: "Pendants", kind: "cluster" });
+  assert.deepEqual([right, center], json(plain._items.members.slice(1).map((x) => x.name)));
+  assert.match(card.shadowRoot.innerHTML, /<span class="mn">Tree &lt;20 m&gt;<\/span>/);
+  // A light group's members can be named too.
+  const group = make("light-card", { entity: "light.dining_pendants", entities });
+  assert.equal(group._items.members[0].name, "Tree <20 m>");
+});
+
+test("editor: the lights of `entities` as ids in the form, their names kept in the YAML", () => {
+  for (const tag of ["light-card", "light-mini-card"]) {
+    const ed = new (lc.customElements.get(`${tag}-editor`))();
+    const sent = [];
+    ed.appendChild = () => {};
+    ed.dispatchEvent = (ev) => sent.push(ev);
+    const named = { entity: "light.dining_left", name: "Tree, 20 m" };
+    ed.setConfig({ type: `custom:${tag}`, entities: [named, "light.dining_right"] });
+    ed.hass = makeHass();
+    assert.deepEqual(json(ed._form.data.entities), ["light.dining_left", "light.dining_right"]);
+    ed._form.listeners["value-changed"]({ detail: { value: { ...ed._form.data, entities: ["light.dining_right", "light.dining_left", "light.dining_center"] } } });
+    assert.deepEqual(json(sent.at(-1).detail.config.entities), ["light.dining_right", named, "light.dining_center"]);
+  }
+});
+
 test("no light: says so", () => {
   const card = make("light-card", {}, makeHass({ states: {}, entities: {} }));
   assert.match(card.shadowRoot.innerHTML, /No light found/);

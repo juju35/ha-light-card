@@ -60,15 +60,16 @@ export class LightCard extends RcCard {
     return { powerId: pid, power: text };
   }
 
-  // A member of the group as a { id, name, on, level, color } for its tile and its part of the fixture.
-  _member(id, group = "") {
+  // A member of the group as a { id, name, on, level, color } for its tile and its part of the fixture. `own`: the name
+  // given to it in `entities`, shown as it is.
+  _member(id, group = "", own = "") {
     const h = this._hass;
     const st = h.states[id];
     const caps = lcCaps(st);
     const on = st?.state === "on";
     return {
       id,
-      name: rcCleanName(st?.attributes.friendly_name || id, "", group ? `${group} ` : "", "") || st?.attributes.friendly_name || id,
+      name: own || rcCleanName(st?.attributes.friendly_name || id, "", group ? `${group} ` : "", "") || st?.attributes.friendly_name || id,
       on,
       unavailable: !st || rcUnavailable(st),
       level: on ? (caps.dim && st.attributes.brightness != null ? st.attributes.brightness / 255 : 1) : 0,
@@ -84,7 +85,8 @@ export class LightCard extends RcCard {
     const st = id ? h.states[id] : undefined;
     const listed = (c.entities || []).map((e) => (typeof e === "string" ? e : e?.entity)).filter((e) => h.states[e]);
     const groupIds = listed.length ? listed : Array.isArray(st?.attributes.entity_id) ? st.attributes.entity_id.filter((e) => h.states[e]) : [];
-    const members = groupIds.map((e) => this._member(e, st?.attributes.friendly_name || c.title || ""));
+    const names = Object.fromEntries((c.entities || []).filter((e) => e?.entity && e.name).map((e) => [e.entity, String(e.name)]));
+    const members = groupIds.map((e) => this._member(e, st?.attributes.friendly_name || c.title || "", names[e]));
     const lead = st || (listed[0] ? h.states[listed[0]] : undefined);
     const caps = lcCaps(lead);
     const dev = id && h.devices?.[h.entities?.[id]?.device_id];

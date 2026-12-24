@@ -145,6 +145,16 @@ entities:
   - light.garden_spot_2
   - light.garden_spot_3
 
+# Two fairy lights, each with a name of its own
+type: custom:light-card
+title: Christmas lights
+kind: garland
+entities:
+  - entity: light.twinkly_3dce0d
+    name: Tree, 20 m
+  - entity: light.twinkly_56a825
+    name: Living room, 32 m
+
 # Your favourite colours
 type: custom:light-card
 entity: light.tv_strip
@@ -162,7 +172,7 @@ entity: light.christmas_tree
 |---|---|---|---|---|
 | `entity` | both | string | the first light found | A light, a light group, or the switch of a lamp |
 | `power_entity` | both | string | the power sensor of the light's device (when it has only one) | A power sensor (`device_class: power`) shown while the light is on |
-| `entities` | both | list | | Several lights shown as one (instead of `entity`), each with its tile |
+| `entities` | both | list | | Several lights shown as one (instead of `entity`), each with its tile. An item is an entity id, or `{ entity, name }` to choose the name on its tile (the name is YAML only; the visual editor keeps it) |
 | `title` | both | string | the light's name | Card title |
 | `show_title` | both | boolean | `true` | Show the title |
 | `navigation_path` | both | string | | A tap on the header opens this dashboard path |

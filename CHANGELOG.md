@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0 - 2026-12-24
+
+### Features
+- **Names of the lights** listed in `entities`: an item can be written `{ entity, name }` in YAML, and its tile shows that name instead of the entity's (*Tree, 20 m* rather than *Twinkly_3DCE0D*). The visual editor keeps the names when the list changes (#44).
+
 ## 1.5.0 - 2026-12-24
 
 ### Features
