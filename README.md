@@ -173,7 +173,7 @@ entity: light.christmas_tree
 | `colors` | both | list | six colours | Advanced (YAML): favourite colours, as `#rrggbb` or `[r, g, b]` (up to 8) |
 | `illustration` | both | boolean | `true` | The illustrated header (`false`: the classic header) |
 | `illustration_theme` | both | string | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
-| `room_type` | both | string | `auto` | The room of the header (wall, floor, furniture): `living`, `bedroom`, `kids`, `kitchen`, `dining`, `bathroom`, `toilets`, `hallway`, `entry`, `office`, `laundry`, `loggia`, `garage`, `nursery`, `teen`, `guest`, `cinema`, `gym`, `games`, `workshop`, `cellar`, `attic`, `veranda`, or `none` for a neutral room. `auto`: from the name or the icon of the light's area, the place that suits the fixture when they tell nothing (see the table above). A garden spotlight stays in the garden |
+| `room_type` | both | string | `auto` | The room of the header (wall, floor, furniture): `living`, `bedroom`, `kids`, `kitchen`, `dining`, `bathroom`, `toilets`, `hallway`, `entry`, `office`, `laundry`, `loggia`, `garage`, `nursery`, `teen`, `guest`, `cinema`, `gym`, `games`, `workshop`, `cellar`, `attic`, `veranda`, `terrace`, `garden`, `pool`, or `none` for a neutral room. `auto`: from the name or the icon of the light's area, the place that suits the fixture when they tell nothing (see the table above). A garden spotlight stays in the garden |
 | `show_colors` | both | boolean | `true` | Colour temperature, white tones and colours |
 | `show_effects` | both | boolean | `true` | The light's effects |
 | `show_members` | both | boolean | `true` | The lights of a group |

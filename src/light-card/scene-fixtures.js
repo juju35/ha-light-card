@@ -88,7 +88,7 @@ export const outdoorsView = (x, y, w, h, k) => {
 };
 
 // How far the furniture of a room moves, when it is not as the others; easy to recognise beside the fixture.
-const ROOM_SHIFT = { none: -12, dining: 2, toilets: 8, hallway: -6, loggia: 0, veranda: 0 };
+const ROOM_SHIFT = { none: -12, dining: 2, toilets: 8, hallway: -6, loggia: 0, veranda: 0, terrace: 0, garden: 0, pool: 0 };
 export const roomDecor = (k, room) => decorSvg(k, room, ROOM_SHIFT[room] ?? -4, k(0.42, 0.46), null);
 
 // The fixture of the banner, large and in front, lighting the room in its own colour. `parts`: one { on, color, level } per light;

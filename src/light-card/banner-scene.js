@@ -34,8 +34,11 @@ const LC_ROOM_PLACES = {
   cellar: ["stone", "concrete"],
   attic: ["attic", "parquet"],
   veranda: ["deck", "tiles"],
+  terrace: ["deck", "deck"],
+  garden: ["deck", "lawn"],
+  pool: ["deck", "concrete"],
 };
-const LC_FLOORS = { parquet: "warm", tiles: "cool", concrete: "front", deck: "deck" };
+const LC_FLOORS = { parquet: "warm", tiles: "cool", concrete: "front", deck: "deck", lawn: "sky" };
 
 // The walls are the same whatever the light does: drawn once by place, day and night.
 const drawnWalls = new Map();

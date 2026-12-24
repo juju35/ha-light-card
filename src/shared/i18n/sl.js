@@ -115,5 +115,8 @@ export default {
     room_cellar: "Klet",
     room_attic: "Podstrešje",
     room_veranda: "Zimski vrt",
+    room_terrace: "Terasa",
+    room_garden: "Vrt",
+    room_pool: "Bazen",
   },
 };

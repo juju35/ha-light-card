@@ -115,5 +115,8 @@ export default {
     room_cellar: "Подвал",
     room_attic: "Чердак",
     room_veranda: "Веранда",
+    room_terrace: "Терраса",
+    room_garden: "Сад",
+    room_pool: "Бассейн",
   },
 };

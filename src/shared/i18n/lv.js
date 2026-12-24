@@ -115,5 +115,8 @@ export default {
     room_cellar: "Pagrabs",
     room_attic: "Bēniņi",
     room_veranda: "Veranda",
+    room_terrace: "Terase",
+    room_garden: "Dārzs",
+    room_pool: "Baseins",
   },
 };

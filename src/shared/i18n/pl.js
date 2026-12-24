@@ -115,5 +115,8 @@ export default {
     room_cellar: "Piwnica",
     room_attic: "Strych",
     room_veranda: "Weranda",
+    room_terrace: "Taras",
+    room_garden: "Ogród",
+    room_pool: "Basen",
   },
 };

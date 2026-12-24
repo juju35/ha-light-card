@@ -116,5 +116,8 @@ export default {
     room_cellar: "Podrum",
     room_attic: "Tavan",
     room_veranda: "Veranda",
+    room_terrace: "Terasa",
+    room_garden: "Bašta",
+    room_pool: "Bazen",
   },
 };

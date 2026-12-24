@@ -115,5 +115,8 @@ export default {
     room_cellar: "Κελάρι",
     room_attic: "Σοφίτα",
     room_veranda: "Χειμερινός κήπος",
+    room_terrace: "Βεράντα",
+    room_garden: "Κήπος",
+    room_pool: "Πισίνα",
   },
 };

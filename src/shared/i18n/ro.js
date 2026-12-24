@@ -115,5 +115,8 @@ export default {
     room_cellar: "Pivniță",
     room_attic: "Pod",
     room_veranda: "Verandă",
+    room_terrace: "Terasă",
+    room_garden: "Grădină",
+    room_pool: "Piscină",
   },
 };

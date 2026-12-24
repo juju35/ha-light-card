@@ -115,5 +115,8 @@ export default {
     room_cellar: "Keller",
     room_attic: "Dachboden",
     room_veranda: "Wintergarten",
+    room_terrace: "Terrasse",
+    room_garden: "Garten",
+    room_pool: "Pool",
   },
 };

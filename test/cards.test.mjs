@@ -374,7 +374,7 @@ test("room_type: the light's area, the chosen room, the fixture's place when not
   assert.equal(art({ room_type: "attic" }, "Cuisine"), "attic");
   assert.equal(art({ room_type: "none" }, "Cuisine"), "none");
   assert.equal(art({}, "Zone 3"), null);
-  assert.equal(art({}, "Jardin"), null, "outdoors: the fixture's place");
+  for (const [name, type] of [["Jardin", "garden"], ["Terrasse", "terrace"], ["Piscine", "pool"], ["Loggia", "loggia"], ["Balcon", "loggia"], ["Balkon", "loggia"]]) assert.equal(art({}, name), type, name);
   assert.equal(art({}), null);
   const h = makeHass();
   h.entities = { ...h.entities, "light.floor_lamp": { entity_id: "light.floor_lamp", area_id: "a_room" } };
