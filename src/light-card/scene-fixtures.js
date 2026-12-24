@@ -88,8 +88,8 @@ export const outdoorsView = (x, y, w, h, k) => {
 };
 
 // How far the furniture of a room moves, when it is not as the others; easy to recognise beside the fixture.
-const ROOM_SHIFT = { none: -12, dining: 2, toilets: 8, hallway: -6, loggia: 0, veranda: 0, terrace: 0, garden: 0, pool: 0 };
-export const roomDecor = (k, room) => decorSvg(k, room, ROOM_SHIFT[room] ?? -4, k(0.42, 0.46), null);
+const ROOM_SHIFT = { none: -12 };
+export const roomDecor = (k, room) => decorSvg(k, room, ROOM_SHIFT[room] ?? 0, k(0.3, 0.34), null);
 
 // The fixture of the banner, large and in front, lighting the room in its own colour. `parts`: one { on, color, level } per light;
 // `room`: the room of the light, null for the place that suits the fixture (`place`).
@@ -182,7 +182,7 @@ export const fixtureScene = (k, t, parts, moving, nid, room = null) => {
       seq(3).map((j) => rectSvg(x0 - 8, 11.5 + j * 3.6, 16, 1.1, "#000000", 0.5, 'opacity=".22"')).join("");
   }
   if (t === "strip") {
-    o = place(() => decorSvg(k, "none", -12, undefined, [342, 38, 92, 44])) + plantSvg(k, 438) + pre + rectSvg(262, 34, 160, 40, k("#2a323d", "#0c1118"), 3) +
+    o = place(() => decorSvg(k, "none", -12, undefined, [342, 38, 92, 44])) + (room ? "" : plantSvg(k, 438)) + pre + rectSvg(262, 34, 160, 40, k("#2a323d", "#0c1118"), 3) +
       litBy(p, glowSvg(342, 36, 130, c, k(0.75, 0.75), 60)) + rectSvg(276, 8, 132, 56, k("#1d242e", "#0a0e14"), 3) + rectSvg(280, 12, 124, 48, on ? "#33475f" : k("#33404f", "#1a212b"), 1.5);
     if (on) {
       o += pathSvg("M280 48l28 -20l22 14l26 -22l48 30V60H280Z", "#4d6a8c") + rectSvg(272, 66, 140, 4, pale, 2) + litBy(p, fadeSvg("M272 70H412L430 80H254Z", c, 0.9, 0.2)) +
@@ -196,7 +196,7 @@ export const fixtureScene = (k, t, parts, moving, nid, room = null) => {
     many = parts.length > 1 || p.festive;
     f = whiteOf(k);
     g = edgeOf(k);
-    o = place(() => decorSvg(k, "d_room", -6, undefined, null)) + plantSvg(k, 434) + rectSvg(286, 2, 122, 68, g, 2) + rectSvg(287, 3, 120, 66, f, 2) +
+    o = place(() => decorSvg(k, "d_room", -6, undefined, null)) + (room ? "" : plantSvg(k, 434)) + rectSvg(286, 2, 122, 68, g, 2) + rectSvg(287, 3, 120, 66, f, 2) +
       outdoorsView(293, 9, 51, 54, k) + outdoorsView(350, 9, 51, 54, k) + rectSvg(280, 70, 134, 5, f, 1) + rectSvg(280, 74, 134, 1.4, g) +
       dotSvg(302, 68, 2.6, "#ff8a5c") + rectSvg(299, 66, 6, 5, "#d0744a", 0.8) + rectSvg(384, 64, 5, 7, "#f6efe2", 0.6) +
       pathSvg("M386.4 64v-3", "none", "#ff9f2e", 1.3);
