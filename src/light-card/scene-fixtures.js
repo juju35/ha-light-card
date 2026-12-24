@@ -19,7 +19,7 @@ export const sofaSvg = (k, x) =>
   decorSvg(k, "living", x > 240 ? Math.floor((x - 226) / 2) : -4);
 export const lampshade = (cx, top, w1, w2, h, on, c, k) => {
   let i;
-  const off = k("#ddd8cf", "#5b6170");
+  const off = k("#f7f3ea", "#6a7182");
   const f = on ? c : off;
   const d = mixHex(f, "#5a3a10", on ? 0.34 : 0.24);
   const n = 7;
@@ -102,7 +102,7 @@ export const fixtureScene = (k, t, parts, moving, nid) => {
   }
   c = !p.on ? lp.color : c;
   const m = k("#39424e", "#8a93a3");
-  const off = k("#d8d3ca", "#5b6170");
+  const off = k("#efeae0", "#66708a");
   const x0 = 340;
   const room = ["ceiling", "pendant", "chandelier", "desk", "bulb", "filament"].includes(t) ? roomWash(c, k(0.17, 0.12)) : "";
   const air = on ? litBy(lp, room) : "";
