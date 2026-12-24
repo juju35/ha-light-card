@@ -16,10 +16,14 @@ export const lcSchema = (booleans) => (lang) => [
     name: "illustration_theme",
     selector: { select: { mode: "dropdown", options: ["auto", "day", "night"].map((value) => ({ value, label: rcT(LC_I18N, lang, `ed_theme_${value}`) })) } },
   },
+  {
+    name: "room_type",
+    selector: { select: { mode: "dropdown", options: ["auto", "none", ...LC_ROOM_TYPES].map((value) => ({ value, label: rcT(LC_I18N, lang, `room_${value}`) })) } },
+  },
   ...rcAdvanced(LC_I18N, lang, "colors", "language"),
 ];
 
-export const LC_HELPERS = ["tap_action", "hold_action", "entity", "power_entity", "entities", "title", "scenes", "colors", "zoom", "language"];
+export const LC_HELPERS = ["tap_action", "hold_action", "entity", "power_entity", "entities", "title", "room_type", "scenes", "colors", "zoom", "language"];
 
 export const LightCardEditor = rcEditor({
   card: LightCard,

@@ -52,12 +52,12 @@ The cards share the look of the other ha-* cards (illustrated header with a stat
 - **Effects**: the light's own effects as chips (WLED, Hue, Govee, Tuya…), the playing one tinted
 - **Scenes**: the scenes of `scenes` as chips, recalled with a tap
 - **Groups**: a light group or `entities` show their lights as tiles — their fixture lit or not, their name and brightness — and a tap switches one (a hold opens its dialog); a cluster of pendants, a garland or a tree light up light by light
-- **Illustrated header**: a 90 px banner with the fixture large and in front, in its room — a living room, a dining room with its table, a desk, a bedroom, a garden, a window — kept quiet behind it, and lit by the light's own colour and brightness; the name, the area and the state (*On · 70 %*, *2 of 3 on*) on the wall at the left, beside a round badge whose icon (the fixture's) takes the state's colour. The fixture glows in the light's colour; a tree's lights sparkle and a garland's bulbs twinkle while they are on (or with several colours), a chandelier's flames flicker. By night (with Home Assistant's dark theme; `illustration_theme: day | night` forces it) the room is dark and the light shines in it. `illustration: false` brings back the classic header
+- **Illustrated header**: a 90 px banner with the fixture large and in front, in the room of its area (`room_type`), else in a place that suits it — a living room, a dining room with its table, a desk, a bedroom, a garden, a window — kept quiet behind it, and lit by the light's own colour and brightness; the name, the area and the state (*On · 70 %*, *2 of 3 on*) on the wall at the left, beside a round badge whose icon (the fixture's) takes the state's colour. The fixture glows in the light's colour; a tree's lights sparkle and a garland's bulbs twinkle while they are on (or with several colours), a chandelier's flames flicker. By night (with Home Assistant's dark theme; `illustration_theme: day | night` forces it) the room is dark and the light shines in it. `illustration: false` brings back the classic header
 - `show_colors: false`, `show_effects: false`, `show_members: false` hide those parts; `show_controls: false` leaves the card read-only; `animations: false` stops the twinkles and flames (also when the system asks for reduced motion)
 
 The fixture is found from the name (in any of the card's languages: *Floor lamp*, *Lampadaire*, *Lustre*, *Sapin de Noël*, *Stehlampe*…), else set with `kind`:
 
-| `kind` | Fixture | Room |
+| `kind` | Fixture | Place without a room |
 |---|---|---|
 | `bulb` | Bulb (a colour bulb glows in its colour) | Living room |
 | `filament` | Filament bulb | Dining room |
@@ -173,6 +173,7 @@ entity: light.christmas_tree
 | `colors` | both | list | six colours | Advanced (YAML): favourite colours, as `#rrggbb` or `[r, g, b]` (up to 8) |
 | `illustration` | both | boolean | `true` | The illustrated header (`false`: the classic header) |
 | `illustration_theme` | both | string | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
+| `room_type` | both | string | `auto` | The room of the header (wall, floor, furniture): `living`, `bedroom`, `kids`, `kitchen`, `dining`, `bathroom`, `toilets`, `hallway`, `entry`, `office`, `laundry`, `loggia`, `garage`, `nursery`, `teen`, `guest`, `cinema`, `gym`, `games`, `workshop`, `cellar`, `attic`, `veranda`, `terrace`, `garden`, `pool`, or `none` for a neutral room. `auto`: from the name or the icon of the light's area, the place that suits the fixture when they tell nothing (see the table above). A garden spotlight stays in the garden |
 | `show_colors` | both | boolean | `true` | Colour temperature, white tones and colours |
 | `show_effects` | both | boolean | `true` | The light's effects |
 | `show_members` | both | boolean | `true` | The lights of a group |
@@ -187,6 +188,14 @@ entity: light.christmas_tree
 |---|---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-floor.png" alt="Floor lamp" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-pendants.png" alt="Pendant cluster (a light group)" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-chandelier.png" alt="Chandelier" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-floor-dark.png" alt="Floor lamp, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-pendants-dark.png" alt="Pendant cluster (a light group), dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-chandelier-dark.png" alt="Chandelier, dark" width="400"> |
+
+| The room of the light (`room_type`) | |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-room-kitchen.png" alt="Kitchen" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-room-kitchen-dark.png" alt="Kitchen, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-room-nursery.png" alt="Baby's room" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-room-nursery-dark.png" alt="Baby's room, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-room-office.png" alt="Office" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-room-office-dark.png" alt="Office, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-room-cellar.png" alt="Cellar" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-room-cellar-dark.png" alt="Cellar, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-room-none.png" alt="Neutral room" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-room-none-dark.png" alt="Neutral room, dark" width="400"> |
 
 | Colour bulb with effects | Christmas tree (effect) | Desk lamp |
 |---|---|---|

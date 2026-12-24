@@ -87,8 +87,14 @@ export const outdoorsView = (x, y, w, h, k) => {
   return `${o}</g>`;
 };
 
-// The fixture of the banner, large and in front, lighting the room in its own colour. `parts`: one { on, color, level } per light.
-export const fixtureScene = (k, t, parts, moving, nid) => {
+// How far the furniture of a room moves, when it is not as the others; easy to recognise beside the fixture.
+const ROOM_SHIFT = { none: -12 };
+export const roomDecor = (k, room) => decorSvg(k, room, ROOM_SHIFT[room] ?? 0, k(0.3, 0.34), null);
+
+// The fixture of the banner, large and in front, lighting the room in its own colour. `parts`: one { on, color, level } per light;
+// `room`: the room of the light, null for the place that suits the fixture (`place`).
+export const fixtureScene = (k, t, parts, moving, nid, room = null) => {
+  const place = (draw) => (room ? roomDecor(k, room) : draw());
   let o, br, h, gl, many, f, g, x, s_, y, q, b_;
   const p = parts[0];
   const on = [...parts].some((q) => q.on);
@@ -104,28 +110,28 @@ export const fixtureScene = (k, t, parts, moving, nid) => {
   const m = k("#39424e", "#8a93a3");
   const off = k("#efeae0", "#66708a");
   const x0 = 340;
-  const room = ["ceiling", "pendant", "chandelier", "desk", "bulb", "filament"].includes(t) ? roomWash(c, k(0.17, 0.12)) : "";
-  const air = on ? litBy(lp, room) : "";
+  const wash = ["ceiling", "pendant", "chandelier", "desk", "bulb", "filament"].includes(t) ? roomWash(c, k(0.17, 0.12)) : "";
+  const air = on ? litBy(lp, wash) : "";
   const pre = on || ["spot", "garland", "tree"].includes(t) ? "" : darkRoom(k);
   if (t === "floor") {
-    o = sofaSvg(k, 236) + pre + litBy(lp, roomWash(c, k(0.26, 0.19))) + (on ? litBy(p, `${glowSvg(356, 28, 220, c, k(0.85, 0.72), 120) + fadeSvg("M322 40H390L432 80H280Z", c, 0.65, 0.08)}<ellipse cx="356" cy="85" rx="110" ry="4.5" fill="${c}" opacity=".6"/>`) : shadowSvg(356, 20, k));
+    o = place(() => sofaSvg(k, 236)) + pre + litBy(lp, roomWash(c, k(0.26, 0.19))) + (on ? litBy(p, `${glowSvg(356, 28, 220, c, k(0.85, 0.72), 120) + fadeSvg("M322 40H390L432 80H280Z", c, 0.65, 0.08)}<ellipse cx="356" cy="85" rx="110" ry="4.5" fill="${c}" opacity=".6"/>`) : shadowSvg(356, 20, k));
     return o + rectSvg(354.5, 38, 3, 40, m) + rectSvg(340, 77, 32, 3.5, m, 1.7) + lampshade(356, 4, 38, 64, 35, on, mixHex(c, "#ffb74d", 0.12), k);
   }
   if (t === "pendant") {
-    return tableSvg(k) + pre + air + pendant(x0, 6, p, k, 1.9);
+    return place(() => tableSvg(k)) + pre + air + pendant(x0, 6, p, k, 1.9);
   }
   if (t === "cluster") {
-    return tableSvg(k) + pre + pairs([[288, 8], [338, 20], [388, 8]]).map(([i, [x, y]]) => pendant(x, y, parts[i % parts.length], k, 1.15)).join("");
+    return place(() => tableSvg(k)) + pre + pairs([[288, 8], [338, 20], [388, 8]]).map(([i, [x, y]]) => pendant(x, y, parts[i % parts.length], k, 1.15)).join("");
   }
   if (t === "ceiling") {
-    o = sofaSvg(k, 300) + pre + air + litBy(p, glowSvg(x0, 14, 190, c, k(0.95, 0.7), 95) + fadeSvg(`M${x0 - 48} 20H${x0 + 48}L${x0 + 104} 80H${x0 - 104}Z`, c, 0.55, 0.05));
+    o = place(() => sofaSvg(k, 300)) + pre + air + litBy(p, glowSvg(x0, 14, 190, c, k(0.95, 0.7), 95) + fadeSvg(`M${x0 - 48} 20H${x0 + 48}L${x0 + 104} 80H${x0 - 104}Z`, c, 0.55, 0.05));
     return o + rectSvg(x0 - 42, -10, 84, 16, m, 2) + rectSvg(x0 - 40, 1, 80, 1.2, mixHex(m, "#ffffff", 0.35), 0.6) +
       pathSvg(`M${x0 - 50} 6h100q-4 24 -50 24t-50 -24Z`, on ? pale : off, mixHex(off, "#5a3a10", 0.2), 1.4) + (on ? pathSvg(`M${x0 - 30} 10h60q-4 12 -30 12t-30 -12Z`, "#ffffff") : "") +
       pathSvg(`M${x0 - 46} 13q8 10 26 13`, "none", "#ffffff", 1.8, 'opacity=".8"') + pathSvg(`M${x0 - 50} 6h100`, "none", "#d9b45c", 2.2) +
       dotSvg(x0, 30.6, 2.2, "#d9b45c");
   }
   if (t === "chandelier") {
-    o = tableSvg(k) + pre + air + rectSvg(x0 - 1.2, -40, 2.4, 58, m);
+    o = place(() => tableSvg(k)) + pre + air + rectSvg(x0 - 1.2, -40, 2.4, 58, m);
     br = k("#b8862f", "#d3a24a");
     o += litBy(p, glowSvg(x0, 30, 140, c, k(0.85, 0.65), 75));
     o += pathSvg(`M${x0 - 62} 34Q${x0 - 56} 52 ${x0} 48Q${x0 + 56} 52 ${x0 + 62} 34M${x0 - 36} 32Q${x0 - 30} 46 ${x0} 44Q${x0 + 30} 46 ${x0 + 36} 32M${x0} 18V48`, "none", br, 3) +
@@ -138,7 +144,7 @@ export const fixtureScene = (k, t, parts, moving, nid) => {
     return o;
   }
   if (t === "desk") {
-    o = decorSvg(k, "office", 0, undefined, null) + muted(k, rectSvg(320, 56, 96, 4, "#c99a68", 1) + pathSvg("M410 60v20", "none", "#a57a4e", 3) + rectSvg(330, 48, 18, 3, "#4f86c6", 0.6) + rectSvg(332, 45, 15, 3, "#e2574c", 0.6) + rectSvg(331, 51, 18, 5, "#f2b03d", 0.6), k(0.45, 0.5)) +
+    o = place(() => decorSvg(k, "office", 0, undefined, null)) + (room ? muted(k, pathSvg("M326 60v20", "none", "#a57a4e", 3), k(0.45, 0.5)) : "") + muted(k, rectSvg(320, 56, 96, 4, "#c99a68", 1) + pathSvg("M410 60v20", "none", "#a57a4e", 3) + rectSvg(330, 48, 18, 3, "#4f86c6", 0.6) + rectSvg(332, 45, 15, 3, "#e2574c", 0.6) + rectSvg(331, 51, 18, 5, "#f2b03d", 0.6), k(0.45, 0.5)) +
       pre + air;
     o += litBy(p, fadeSvg("M366 24L330 34L286 57H398Z", c, 0.85, 0.25) + glowSvg(345, 34, 70, c, k(0.7, 0.6)));
     h = k("#d9483b", "#e2685c");
@@ -159,7 +165,7 @@ export const fixtureScene = (k, t, parts, moving, nid) => {
       rectSvg(384, 66, 4, 14, m) + `<g transform="rotate(35 386 60)">${rectSvg(374, 50, 24, 17, m, 4)}${rectSvg(370, 48, 6, 21, on ? pale : off, 2)}</g>`;
   }
   if (["filament", "bulb"].includes(t)) {
-    o = decorSvg(k, t === "bulb" ? "none" : "bedroom", -4, undefined, [344, 40, 70, 42]) + pre + air + litBy(p, glowSvg(x0, 44, 150, c, k(0.9, 0.7), 90));
+    o = place(() => decorSvg(k, t === "bulb" ? "none" : "bedroom", -4, undefined, [344, 40, 70, 42])) + pre + air + litBy(p, glowSvg(x0, 44, 150, c, k(0.9, 0.7), 90));
     o += rectSvg(x0 - 1, -40, 2, 50, m) + rectSvg(x0 - 8, 9, 16, 13, t === "filament" ? k("#b8862f", "#d3a24a") : m, 3);
     gl = on ? mixHex(c, "#ffffff", 0.35) : k("#eef1f4", "#4a5160");
     o += pathSvg(`M${x0 - 7} 22q-17 9 -17 27a24 25 0 0 0 48 0q0 -18 -17 -27Z`, gl, mixHex(gl, on ? "#6b4a1a" : "#5b6778", 0.4), 1.6, `opacity="${t === "filament" ? 0.85 : 1}"`);
@@ -176,7 +182,7 @@ export const fixtureScene = (k, t, parts, moving, nid) => {
       seq(3).map((j) => rectSvg(x0 - 8, 11.5 + j * 3.6, 16, 1.1, "#000000", 0.5, 'opacity=".22"')).join("");
   }
   if (t === "strip") {
-    o = decorSvg(k, "none", -12, undefined, [342, 38, 92, 44]) + plantSvg(k, 438) + pre + rectSvg(262, 34, 160, 40, k("#2a323d", "#0c1118"), 3) +
+    o = place(() => decorSvg(k, "none", -12, undefined, [342, 38, 92, 44])) + (room ? "" : plantSvg(k, 438)) + pre + rectSvg(262, 34, 160, 40, k("#2a323d", "#0c1118"), 3) +
       litBy(p, glowSvg(342, 36, 130, c, k(0.75, 0.75), 60)) + rectSvg(276, 8, 132, 56, k("#1d242e", "#0a0e14"), 3) + rectSvg(280, 12, 124, 48, on ? "#33475f" : k("#33404f", "#1a212b"), 1.5);
     if (on) {
       o += pathSvg("M280 48l28 -20l22 14l26 -22l48 30V60H280Z", "#4d6a8c") + rectSvg(272, 66, 140, 4, pale, 2) + litBy(p, fadeSvg("M272 70H412L430 80H254Z", c, 0.9, 0.2)) +
@@ -190,7 +196,7 @@ export const fixtureScene = (k, t, parts, moving, nid) => {
     many = parts.length > 1 || p.festive;
     f = whiteOf(k);
     g = edgeOf(k);
-    o = decorSvg(k, "d_room", -6, undefined, null) + plantSvg(k, 434) + rectSvg(286, 2, 122, 68, g, 2) + rectSvg(287, 3, 120, 66, f, 2) +
+    o = place(() => decorSvg(k, "d_room", -6, undefined, null)) + (room ? "" : plantSvg(k, 434)) + rectSvg(286, 2, 122, 68, g, 2) + rectSvg(287, 3, 120, 66, f, 2) +
       outdoorsView(293, 9, 51, 54, k) + outdoorsView(350, 9, 51, 54, k) + rectSvg(280, 70, 134, 5, f, 1) + rectSvg(280, 74, 134, 1.4, g) +
       dotSvg(302, 68, 2.6, "#ff8a5c") + rectSvg(299, 66, 6, 5, "#d0744a", 0.8) + rectSvg(384, 64, 5, 7, "#f6efe2", 0.6) +
       pathSvg("M386.4 64v-3", "none", "#ff9f2e", 1.3);
@@ -209,6 +215,6 @@ export const fixtureScene = (k, t, parts, moving, nid) => {
     }
     return o;
   }
-  o = sofaSvg(k, 214) + litBy(lp, roomWash("#ffd766", k(0.1, 0.07))) + shadowSvg(348, 34, k);
+  o = place(() => sofaSvg(k, 214)) + litBy(lp, roomWash("#ffd766", k(0.1, 0.07))) + shadowSvg(348, 34, k);
   return `${o}<svg x="299" y="-3" width="86" height="86" viewBox="0 0 100 100" overflow="visible">${lcDefs(parts, nid)}${lcFixture("tree", { parts: parts, uid: nid, night: k.n, moving: moving })}</svg>`;
 };

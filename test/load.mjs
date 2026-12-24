@@ -93,10 +93,10 @@ export const load = () => {
   sandbox.window = sandbox;
   const ctx = vm.createContext(sandbox);
   const cards = ["light-card"];
-  const code = [read("shared"), ...cards.map((c) => `{\n${read(c)}}\n`)].join("\n");
+  const code = [read("shared"), ...cards.map((c) => `{\n${read(c)}\nvar scenes = { lcScene, lcRoomType, LC_ROOM_TYPES };}\n`)].join("\n");
   return vm.runInContext(
     `${code}
-    ({ RcCard, RC_I18N, LC_I18N, LC_KINDS, rcLang, lcKindOf, lcLights, lcKelvin, lcColorOf, lcCaps, customElements, window,
+    ({ RcCard, RC_I18N, LC_I18N, LC_KINDS, rcLang, lcKindOf, lcLights, lcKelvin, lcColorOf, lcCaps, ...scenes, customElements, window,
        cards: Object.fromEntries(${JSON.stringify([...cards, "light-mini-card"])}.map((t) => [t, customElements.get(t)])) })`,
     ctx,
   );

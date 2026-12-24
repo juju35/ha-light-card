@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0 - 2026-12-24
+
+### Features
+- The light stands in **its room**: the header shows the wall, the floor and the furniture of the light's area, guessed from its name or icon, behind the fixture. The place used to follow the fixture alone: a pendant was in a dining room, even in a kitchen.
+- `room_type` (both cards, also in the visual editor) picks one of twenty-six rooms, the terrace, the garden and the pool included, or `none` for a neutral one. A light with no area, or one whose name tells nothing, keeps the place that suits its fixture; the garden spotlight always stays in the garden.
+- **The same rooms everywhere**: the furniture is the one of the banners of ha-dashboard-header, so that a room looks the same in every ha-* card: the purple sofa, the billiard table, the whole loggia with its two armchairs…
+
 ## 1.4.0 - 2026-12-24
 
 ### Features

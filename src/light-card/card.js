@@ -7,7 +7,7 @@ import { LC_SVG, lcIcon } from "./icons.js";
 export class LightCard extends RcCard {
   static tag = "light-card";
   static i18n = LC_I18N;
-  static defaults = { illustration: true, illustration_theme: "auto", kind: "auto", show_colors: true, show_effects: true, show_members: true, animations: true, show_controls: true };
+  static defaults = { illustration: true, illustration_theme: "auto", room_type: "auto", kind: "auto", show_colors: true, show_effects: true, show_members: true, animations: true, show_controls: true };
 
   // The most likely light of the home: a light that dims.
   static getStubConfig(hass) {
@@ -100,7 +100,7 @@ export class LightCard extends RcCard {
     // A tree or a garland that plays an effect, or has no colour of its own (an on/off light, a switch), is multicoloured.
     const festive = (kind === "tree" || kind === "garland") && (!!effect || (!caps.color && !caps.ct));
     const parts = many ? members.map((m) => ({ on: m.on, color: m.color, level: m.level })) : [{ on, color, level, festive }];
-    const area = h.areas?.[h.entities?.[id || listed[0]]?.area_id ?? dev?.area_id]?.name;
+    const area = h.areas?.[h.entities?.[id || listed[0]]?.area_id ?? dev?.area_id];
     const offline = st ? rcUnavailable(st) : listed.length ? members.every((m) => m.unavailable) : true;
     return {
       id: id || listed[0],
@@ -110,7 +110,8 @@ export class LightCard extends RcCard {
       domain: (id || listed[0] || "").split(".")[0],
       name,
       kind,
-      sub: [area, this._t(`k_${kind}`)].filter(Boolean).join(" · "),
+      area,
+      sub: [area?.name, this._t(`k_${kind}`)].filter(Boolean).join(" · "),
       raw: st ? h.formatEntityState?.(st) || st.state : "",
       caps,
       level,
@@ -192,7 +193,7 @@ export class LightCard extends RcCard {
     const nav = c.navigation_path;
     const chip = pill ? `<span class="bpill" title="${rcEsc(m.raw || pill)}" aria-label="${rcEsc(pill)}"><span class="bdot"></span><span class="bpt">${rcEsc(pill)}</span></span>` : "";
     const label = rcEsc(`${m.name} · ${pill}`);
-    const scene = lcScene({ kind: m.kind, parts: m.none ? null : m.parts, night, uid: `b${this._id()}`, animate: this._animate(), label });
+    const scene = lcScene({ kind: m.kind, parts: m.none ? null : m.parts, night, uid: `b${this._id()}`, animate: this._animate(), label, room: lcRoomType(this._config, m.area) });
     return `
       <div class="banner${night ? " night" : ""}">
         ${scene}
