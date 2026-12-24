@@ -19,8 +19,6 @@ export const LC_KIND_NAMES = [
 ];
 export const LC_KINDS = [...LC_KIND_NAMES.map(([k]) => k), "bulb"];
 export const LC_HANGING = new Set(["bulb", "filament", "pendant", "cluster", "chandelier", "ceiling"]);
-// Where each fixture is drawn.
-export const LC_ROOM = { tree: "living", garland: "window", strip: "living", chandelier: "dining", cluster: "dining", pendant: "dining", ceiling: "living", floor: "living", desk: "desk", spot: "garden", filament: "dining", bulb: "living" };
 export const lcKindOf = (text) => LC_KIND_NAMES.find(([, re]) => re.test(String(text || "").toLowerCase()))?.[0] || "bulb";
 
 // A colour temperature (K) as RGB, after Tanner Helland's fit of the black body.
