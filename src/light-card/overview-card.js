@@ -119,7 +119,7 @@ export class LightOverviewCard extends rcOverview(LightCard) {
   }
 
   // The header: the first light that is on stands in the room, else the first one.
-  _header(items) {
+  _header(items, chevron = "") {
     const lit = items.filter((x) => x.on);
     const dims = lit.filter((x) => x.level != null);
     const watts = items.reduce((s, x) => s + (x.watts || 0), 0);
@@ -131,7 +131,7 @@ export class LightOverviewCard extends rcOverview(LightCard) {
     const status = lit.length ? this._t("group_on", { n: lit.length, t: items.length }) : this._t("st_off");
     const show = (lit[0] || items[0]).m;
     const off = lit.length ? `<button class="ovall" data-k="all" title="${rcEsc(this._t("turn_all_off"))}" aria-label="${rcEsc(this._t("turn_all_off"))}">${lcIcon(LC_SVG.power)}<span>${rcEsc(this._t("turn_all_off"))}</span></button>` : "";
-    return this._top({ ...show, overview: true, none: false, name: this._title(items), area: this._sharedArea(items), sub: "", raw: "", state: lit.length ? "on" : "off" }, sub, status, off);
+    return this._top({ ...show, overview: true, none: false, name: this._title(items), area: this._sharedArea(items), sub: "", raw: "", state: lit.length ? "on" : "off" }, sub, status, off + chevron);
   }
 
   // The illustrated header, or the plain one, with its button.
