@@ -124,13 +124,15 @@ export class LightOverviewCard extends rcOverview(LightCard) {
     const dims = lit.filter((x) => x.level != null);
     const watts = items.reduce((s, x) => s + (x.watts || 0), 0);
     const num = (v, digits) => new Intl.NumberFormat(this._lang(), { maximumFractionDigits: digits }).format(v);
-    const sub = [
+    const one = items.length === 1 && items[0];
+    // A list of one: its state and its name, its button being on its tile
+    const sub = one ? one.name : [
       dims.length ? this._t("ov_average", { p: this._pct(dims.reduce((s, x) => s + x.level, 0) / dims.length) }) : "",
       watts ? (watts < 1000 ? `${num(watts, watts < 10 ? 1 : 0)} W` : `${num(watts / 1000, 1)} kW`) : "",
     ].filter(Boolean).join(" · ");
-    const status = lit.length ? this._t("group_on", { n: lit.length, t: items.length }) : this._t("st_off");
+    const status = one ? this._status(one.m) : lit.length ? this._t("group_on", { n: lit.length, t: items.length }) : this._t("st_off");
     const show = (lit[0] || items[0]).m;
-    const off = lit.length ? `<button class="ovall" data-k="all" title="${rcEsc(this._t("turn_all_off"))}" aria-label="${rcEsc(this._t("turn_all_off"))}">${lcIcon(LC_SVG.power)}<span>${rcEsc(this._t("turn_all_off"))}</span></button>` : "";
+    const off = lit.length && !one ? `<button class="ovall" data-k="all" title="${rcEsc(this._t("turn_all_off"))}" aria-label="${rcEsc(this._t("turn_all_off"))}">${lcIcon(LC_SVG.power)}<span>${rcEsc(this._t("turn_all_off"))}</span></button>` : "";
     return this._top({ ...show, overview: true, none: false, name: this._title(items), area: this._sharedArea(items), sub: "", raw: "", state: lit.length ? "on" : "off" }, sub, status, off + chevron);
   }
 
