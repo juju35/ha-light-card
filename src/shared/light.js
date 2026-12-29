@@ -4,14 +4,15 @@
 // garland… — is found from its name, else set with `kind`: it decides the illustration and its room.
 
 // The fixtures, most specific first (a cluster of pendants is not one pendant, a Christmas tree's garland is a tree).
+// A short word stands alone or starts one: "tree" is not in "Entrée" nor in "Street". `\b` only knows the letters of English.
 export const LC_KIND_NAMES = [
-  ["tree", /sapin|christmas|xmas|tree|weihnacht|navidad|natale|kerstboom|choink|árvore|natal|brad|juletr|julgran|елх|ёлк|ялинк|karácsony|strom[cč]|jelk|eglīt|χριστουγ/],
+  ["tree", /sapin|christmas|xmas|(^|[^\p{L}])(trees?|brad(ul)?|natal)($|[^\p{L}])|weihnacht|navidad|natale|kerstboom|choink|árvore|juletr|julgran|елх|ёлк|ялинк|karácsony|strom[cč]|jelk|eglīt|χριστουγ/u],
   ["garland", /guirlande|garland|string|fairy|lichterkette|guirnalda|ghirlanda|lichtsnoer|girland|grinalda|ghirland|lyskæde|ljusslinga|гирлянд|гірлянд|fényfüzér|re[tť]az|[rř]et[eě]z|veriga|virtene|γιρλάντ/],
-  ["strip", /strip|ruban|bandeau|led.?band|tira|striscia|ledstrip|ta[sś]m|fita|band[aă]|lysbånd|slinga|лент|стрічк|szalag|pásik|pásek|trak|lenta|ταινί|play.?bar/],
+  ["strip", /strip|ruban|bandeau|led.?band|(^|[^\p{L}])(tira|fita)|striscia|ledstrip|ta[sś]m|band[aă]|lysbånd|slinga|лент|стрічк|szalag|pásik|pásek|trak|lenta|ταινί|play.?bar/u],
   ["chandelier", /lustre|chandelier|kronleuchter|araña|lampadario|kroonluchter|[zż]yrandol|candelabr|lysekrone|ljuskrona|полилей|люстр|csillár|luster|lestenec|lustra|πολυέλαι/],
-  ["cluster", /grappe|cluster|trio|triple|suspensions|pendants|pendelleuchten|colgantes|sospensioni|hanglampen/],
+  ["cluster", /grappe|cluster|(^|[^\p{L}])trio|triple|suspensions|pendants|pendelleuchten|colgantes|sospensioni|hanglampen/u],
   ["pendant", /suspension|pendant|pendel|colgante|sospensione|hanglamp|wisz[aą]c|pendente|suspendat|висящ|подвес|підвіс|függeszt|závesn|viseč|piekar|κρεμαστ/],
-  ["ceiling", /plafonnier|ceiling|decke|plafón|techo|plafoniera|plafond|sufit|teto|tavan|loft|tak|таван|потол|стел|mennyezet|strop|griest|οροφ/],
+  ["ceiling", /plafonnier|ceiling|decke|plafón|techo|plafoniera|plafond|sufit|teto|tavan|(^|[^\p{L}])(loft|tak)|таван|потол|стел|mennyezet|strop|griest|οροφ/u],
   ["floor", /lampadaire|floor|stehl|de pie|piantana|vloerlamp|pod[lł]og|de pé|lampadar|gulvlampe|golvlampa|лампион|торшер|állólámpa|stojac|stoje[cč]|stāvlamp|δαπέδου/],
   ["desk", /bureau|desk|schreibtisch|escritorio|scrivania|biurk|secretária|birou|skrivebord|skrivbord|бюро|письмен|настільн|íróasztal|stolov|psací|namizn|galda|γραφεί|chevet|bedside|nightstand|nachttisch|mesita|comodino|nachtkast|szafk|cabeceira|noptier|natbord|sängbord|нощн|прикроват|éjjeli|no[cč]n|noč|naktsgald|κομοδίνο|table lamp|lampe de table|tischlampe/],
   ["spot", /spot|garden|jardin|garten|jard[ií]n|giardino|tuin|ogr[oó]d|jardim|gr[aă]din|\bhave\b|trädgård|градин|сад|kert|záhrad|zahrad|vrt|dārz|κήπ|outdoor|extérieur|terrasse|terrace|path|allée|façade|facade/],

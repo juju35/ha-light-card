@@ -57,6 +57,9 @@ test("fixtures from the name, in several languages", () => {
     Stehlampe: "floor",
   };
   for (const [name, kind] of Object.entries(cases)) assert.equal(lc.lcKindOf(name), kind, name);
+  // A word inside another one says nothing
+  for (const name of ["Entrée", "light.entree Entrée", "Street", "Bradford", "Patrio", "Kontakt"]) assert.equal(lc.lcKindOf(name), "bulb", name);
+  for (const name of ["Tree", "Árbol tree", "Trees", "Bradul", "sapin"]) assert.equal(lc.lcKindOf(name), "tree", name);
   for (const k of lc.LC_KINDS) assert.ok(lc.LC_I18N.en[`k_${k}`], `k_${k}`);
 });
 
