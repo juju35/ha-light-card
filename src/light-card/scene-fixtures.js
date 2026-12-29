@@ -156,6 +156,12 @@ export const fixtureScene = (k, t, parts, moving, nid, room = null) => {
       pathSvg("M335.6 27h42.8", "none", mixHex(h, "#000000", 0.25), 1.4) + seq(4).map((j) => rectSvg(350 + j * 4, 12, 1.8, 6, mixHex(h, "#000000", 0.3), 0.9)).join("") +
       `<ellipse cx="357" cy="30" rx="21" ry="5" fill="${on ? pale : off}"/></g>`;
   }
+  if (t === "nightlight") {
+    // On a bedside table, beside the bed
+    o = place(() => decorSvg(k, "kids", -12)) + pre + litBy(p, roomWash(c, k(0.14, 0.1)) + glowSvg(x0, 30, 130, c, k(0.75, 0.65), 80));
+    o += shadowSvg(x0, 34, k) + rectSvg(x0 - 32, 56, 64, 5, k("#c99a68", "#8a6642"), 1.5) + rectSvg(x0 - 28, 61, 56, 19, k("#b98655", "#76563a"), 1) + rectSvg(x0 - 24, 64, 48, 11, k("#c99a68", "#8a6642"), 1) + dotSvg(x0, 69.5, 1.8, "#e8c07a");
+    return `${o}<svg x="${x0 - 32}" y="-6" width="64" height="64" viewBox="0 0 100 100" overflow="visible">${lcDefs(parts, nid)}${lcFixture(t, { parts, uid: nid, night: k.n, moving })}</svg>`;
+  }
   if (t === "spot") {
     o = fadedIn([212, 252].map((x) => muted(k, pathSvg(`M${x} 80V60q9 -12 18 0t18 0t18 0V80Z`, "#5f9e58") + [8, 17, 26, 35, 46].map((q) => dotSvg(x + q, 62 + q % 3 * 4, 2.4, "#7fbe70")).join(""), k(0.25, 0.35))).join(""), 200, 236);
     o += litBy(p, fadeSvg("M394 64L376 56L292 0H372Z", c, 0.95, 0.25)) + pathSvg("M316 80V34q22 -40 44 0V80Z", on ? mixHex(k("#8fd069", "#7fc25a"), c, 0.12) : k("#7fb56b", "#28503f")) +

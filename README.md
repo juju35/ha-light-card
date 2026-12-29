@@ -23,7 +23,7 @@
   <a href="https://www.tuya.com/"><img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/images/tuya.png" alt="Tuya" width="48"></a>
 </p>
 
-An illustrated Lovelace card for Home Assistant's **lights**, drawn as their fixture — a bulb, a filament bulb, a pendant, a cluster of pendants, a chandelier, a ceiling light, a floor lamp, a desk lamp, a garden spotlight, a Christmas tree, a garland, an LED strip — glowing in their own colour and brightness. **The fixture is the slider**: drag it up and down to set the brightness, tap it to switch the light. Below it, the colour temperature, white tones and colours, effects, scenes, and the lights of a group, each with its own tile.
+An illustrated Lovelace card for Home Assistant's **lights**, drawn as their fixture — a bulb, a filament bulb, a pendant, a cluster of pendants, a chandelier, a ceiling light, a floor lamp, a desk lamp, a night light, a garden spotlight, a Christmas tree, a garland, an LED strip — glowing in their own colour and brightness. **The fixture is the slider**: drag it up and down to set the brightness, tap it to switch the light. Below it, the colour temperature, white tones and colours, effects, scenes, and the lights of a group, each with its own tile.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-light-card&category=plugin)
 
@@ -68,6 +68,7 @@ The fixture is found from the name (in any of the card's languages: *Floor lamp*
 | `ceiling` | Ceiling light | Living room |
 | `floor` | Floor lamp | Living room |
 | `desk` | Desk or bedside lamp | Desk |
+| `nightlight` | Night light, a moon on its foot | Bedside table |
 | `spot` | Garden spotlight | Garden |
 | `tree` | Christmas tree | Living room |
 | `garland` | LED garland | Window |
@@ -81,7 +82,7 @@ The fixture is found from the name (in any of the card's languages: *Floor lamp*
 
 `custom:light-overview-card` — The lights of `entities`, else of `area`, else of the whole home (room by room, a light group left out as it would show its lights twice), one tile each.
 
-- **On a tile**: the fixture, lit in the light's colour, switches it; the bar under it dims it (dragged, shown at once, sent when released); a tap on the rest unfolds the **full card** under its row, folded back by its cross, a second tap or a click elsewhere; a long press opens the light's dialog
+- **On a tile**: the fixture, lit in the light's colour, and a round button that switches it; the bar dims it (dragged, shown at once, sent when released); a tap on the rest unfolds the **full card** under its row, folded back by its cross, a second tap or a click elsewhere; a long press opens the light's dialog
 - **Illustrated header**: the lights' room with one of those that are on, how many are on, their average brightness and their power, and a button that turns them all off; `illustration: false` for the plain header
 - **A single light** gets a header of its own, with its switch and its bar, rather than a list of one
 - **No gap**: with an odd number of lights on two columns, the last tile takes the whole row

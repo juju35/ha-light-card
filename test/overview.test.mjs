@@ -194,3 +194,20 @@ live("a tile near the end of the page unfolds under its row: the page never goes
   assert.equal(folded.y, open.y);
   assert.ok(Math.abs(folded.tile - open.tile) < 1);
 });
+
+live("the button of a tile is round and its icon in its middle, on a phone too", "light-overview-card", {}, async (page) => {
+  const seen = await page.evaluate(async () => {
+    const out = [];
+    for (const width of [800, 440, 360]) {
+      document.querySelector("#root").style.width = document.body.style.width = `${width}px`;
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      for (const b of window.el.shadowRoot.querySelectorAll(".ova.pw")) {
+        const [box, icon] = [b, b.querySelector("svg, ha-icon")].map((n) => n.getBoundingClientRect());
+        out.push([box.width, box.height, Math.abs(icon.x + icon.width / 2 - box.x - box.width / 2) < 1, Math.abs(icon.y + icon.height / 2 - box.y - box.height / 2) < 1].join());
+      }
+    }
+    return out;
+  });
+  assert.ok(seen.length >= 3);
+  assert.deepEqual([...new Set(seen)], ["40,40,true,true"]);
+});

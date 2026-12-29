@@ -70,6 +70,7 @@ export default {
     k_ceiling: "Plafón",
     k_floor: "Lámpara de pie",
     k_desk: "Lámpara de escritorio",
+    k_nightlight: "Luz nocturna",
     k_spot: "Foco de jardín",
     k_tree: "Árbol de Navidad",
     k_garland: "Guirnalda LED",

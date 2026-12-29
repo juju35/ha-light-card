@@ -70,6 +70,7 @@ export default {
     k_ceiling: "Плафон",
     k_floor: "Лампион",
     k_desk: "Настолна лампа",
+    k_nightlight: "Нощна светлина",
     k_spot: "Градински прожектор",
     k_tree: "Коледна елха",
     k_garland: "LED гирлянд",

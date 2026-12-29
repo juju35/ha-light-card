@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.0 - 2026-12-29
+
+### Features
+- **A night light** (`kind: nightlight`), a sleeping moon on its foot: found from the name (*Veilleuse*, *Night light*, *Nachtlicht*… in the 22 languages), on a bedside table in the header.
+- **Overview**: a round button on each tile switches the light, as in the other overviews. It took a tap on the drawing, which nothing told; a tap there now unfolds the light, as on the rest of the tile.
+
+### Fixes
+- The slider of the colour temperature stops at 1,500 and 10,000 K: a light that says 1,000 to 40,000 K had the same blue on most of it.
+- A light named as its kind (*Night light*) no longer says it twice in its header.
+
 ## 1.7.1 - 2026-12-29
 
 ### Fixes

@@ -1,6 +1,6 @@
 // ── Overview ─────────────────────────────────────────────────────────────────
-// The lights of a room, or of the home, one tile each: the fixture lit in its colour switches the light, the bar under
-// it dims it, a tap on the rest unfolds the full card.
+// The lights of a room, or of the home, one tile each: the fixture lit in its colour, a button that switches the light, the
+// bar that dims it, a tap on the rest unfolds the full card.
 import { LightCard } from "./card.js";
 import { LC_SVG, lcIcon } from "./icons.js";
 import { lcDefs, lcFixture } from "./fixtures.js";
@@ -15,12 +15,11 @@ export class LightOverviewCard extends rcOverview(LightCard) {
   static styles = `${LightCard.styles}${OV_STYLES}
     ha-card.lvl-on { --c: #f59f00; }
     /* A plate behind the fixture: an unlit one, of dark metal, still shows on a dark card. */
-    .ova.fxt, .lone .pic { box-sizing: border-box; padding: 4px; border-radius: 10px; background: color-mix(in srgb, var(--primary-text-color, #212121) 9%, transparent); }
-    .ova.fxt { width: 56px; height: 56px; }
+    .fxt, .lone .pic { box-sizing: border-box; padding: 4px; border-radius: 10px; background: color-mix(in srgb, var(--primary-text-color, #212121) 9%, transparent); }
+    .fxt { flex: none; width: 56px; height: 56px; }
     .fxt svg, .lone .pic svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .fxt .glow, .pic .glow { opacity: calc(.25 + .75 * var(--lv, 1)); }
-    .lone .pic { flex: none; width: 60px; height: 60px; }
-    .lone .ova.pw { width: 44px; height: 44px; border-radius: 50%; }`;
+    .lone .pic { flex: none; width: 60px; height: 60px; }`;
 
   static getStubConfig() {
     return {};
@@ -60,7 +59,6 @@ export class LightOverviewCard extends rcOverview(LightCard) {
     const on = m.state === "on";
     const tone = this._tone(m);
     const name = conf.name || m.name;
-    const verb = rcEsc(`${this._t(on ? "turn_off" : "turn_on")} · ${name}`);
     return {
       id: conf.entity,
       conf,
@@ -72,7 +70,7 @@ export class LightOverviewCard extends rcOverview(LightCard) {
       kind: m.kind,
       kindName: this._t(`k_${m.kind}`),
       pic,
-      art: m.state === "offline" ? `<span class="ova fxt">${pic}</span>` : `<button class="ova fxt" data-k="a-${rcEsc(conf.entity)}" aria-pressed="${on}" aria-label="${verb}" title="${verb}">${pic}</button>`,
+      art: `<span class="fxt">${pic}</span>`,
       state: m.state === "offline" ? this._t("st_offline") : on ? (m.caps.dim ? [this._pct(m.level), m.effect || (m.caps.color && !m.kelvin ? tone : "")].filter(Boolean).join(" · ") : this._t("st_on")) : this._t("st_off"),
       tone: on ? m.color : "var(--rc-idle)",
       level: m.caps.dim && m.state !== "offline" ? m.level : null,
@@ -89,9 +87,16 @@ export class LightOverviewCard extends rcOverview(LightCard) {
     // What is drawn of each light, as it is drawn: its other attributes never draw the card again.
     for (const x of items) {
       const { m } = x;
+      x.button = this._button(x);
       x.sig = [x.name, x.area?.name, x.on, x.na, x.kind, x.pic, x.state, x.tone, x.level == null ? null : Math.round(x.level * 100), Math.round(x.watts * 10), m.power, this._status(m), this._tone(m), this._icon(m)];
     }
     return items;
+  }
+
+  _button(x, cls = "pw") {
+    if (x.na) return "";
+    const verb = rcEsc(`${this._t(x.on ? "turn_off" : "turn_on")} · ${x.name}`);
+    return `<button class="ova ${cls}${x.on ? " on" : ""}" data-k="a-${rcEsc(x.id)}" aria-pressed="${x.on}" title="${verb}" aria-label="${verb}">${lcIcon(LC_SVG.power)}</button>`;
   }
 
   _look() {
@@ -147,16 +152,14 @@ export class LightOverviewCard extends rcOverview(LightCard) {
     const open = this._opened === x.id;
     const sub = [x.area?.name, this._powerOn(m) ? m.power : "", this._tone(m)].filter(Boolean).slice(0, 2).join(" · ");
     const status = this._status(m);
-    const verb = rcEsc(this._t(x.on ? "turn_off" : "turn_on"));
     const hit = `<button class="hit" data-k="o-${rcEsc(x.id)}" aria-expanded="${open}" aria-label="${rcEsc(`${x.name} · ${status}`)}"></button>`;
-    const power = (cls) => (x.na ? "" : `<button class="ova ${cls}${x.on ? " on" : ""}" data-k="a-${rcEsc(x.id)}" aria-pressed="${x.on}" title="${verb}" aria-label="${verb}">${lcIcon(LC_SVG.power)}</button>`);
     const bar = x.level == null ? "" : this._ovBar(x);
     const wrap = (html) => `<div class="lone" data-id="${rcEsc(x.id)}" style="--t:${rcEsc(x.tone)}">${html}</div>`;
     if (this._config.illustration !== false) {
-      return wrap(`${this._top({ ...m, name: x.conf.name || m.name, sub: "" }, sub, status, hit + power("ovall"))}${bar ? `<div class="lonebar">${bar}</div>` : ""}`);
+      return wrap(`${this._top({ ...m, name: x.conf.name || m.name, sub: "" }, sub, status, hit + this._button(x, "ovall"))}${bar ? `<div class="lonebar">${bar}</div>` : ""}`);
     }
     return wrap(`${hit}<div class="ovr"><span class="pic">${x.pic}</span>
-      <span class="ovx"><span class="trow"><span class="title">${rcEsc(x.name)}</span><span class="pill" title="${rcEsc(status)}" aria-label="${rcEsc(status)}"><span class="pt">${rcEsc(status)}</span></span></span>${sub ? `<span class="subt">${rcEsc(sub)}</span>` : ""}</span>${power("pw")}</div>${bar}`);
+      <span class="ovx"><span class="trow"><span class="title">${rcEsc(x.name)}</span><span class="pill" title="${rcEsc(status)}" aria-label="${rcEsc(status)}"><span class="pt">${rcEsc(status)}</span></span></span>${sub ? `<span class="subt">${rcEsc(sub)}</span>` : ""}</span>${this._button(x)}</div>${bar}`);
   }
 
   _full({ conf, name }) {

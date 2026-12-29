@@ -47,6 +47,10 @@ test("fixtures from the name, in several languages", () => {
     Plafonnier: "ceiling",
     "Lampe de bureau": "desk",
     "Lampe de chevet": "desk",
+    Veilleuse: "nightlight",
+    "Kids night light": "nightlight",
+    Nachtlicht: "nightlight",
+    Nachttischlampe: "desk",
     "Spot jardin": "spot",
     "Sapin de Noël": "tree",
     "Guirlande fenêtre": "garland",
@@ -372,7 +376,7 @@ test("the editor sets its schema and labels again once the language's translatio
 });
 
 test("the banner draws every fixture with clean markup, its own ids, and lights only with the light", () => {
-  for (const kind of ["floor", "pendant", "cluster", "chandelier", "ceiling", "desk", "bulb", "filament", "strip", "garland", "tree", "spot"]) {
+  for (const kind of ["floor", "pendant", "cluster", "chandelier", "ceiling", "desk", "nightlight", "bulb", "filament", "strip", "garland", "tree", "spot"]) {
     for (const dark of [false, true]) {
       const [on, off] = ["on", "off"].map((state) => {
         const h = makeHass();
@@ -461,4 +465,15 @@ test("tap_action / hold_action: on/off and dialog by default, none, another acti
   assert.equal(events[0].detail.action, "hold");
   assert.equal(events[0].detail.config.hold_action.navigation_path, "/lights");
   assert.equal(h3.calls.length, 0);
+});
+
+test("a night light that changes colour, with a range of whites no eye tells apart, named as its kind", () => {
+  const hass = makeHass();
+  const id = "light.night";
+  const states = { ...hass.states, [id]: { entity_id: id, state: "on", attributes: { friendly_name: "Night light", supported_color_modes: ["color_temp", "hs"], color_mode: "hs", brightness: 150, rgb_color: [171, 71, 188], min_color_temp_kelvin: 1000, max_color_temp_kelvin: 40000 } } };
+  const card = make("light-card", { entity: id }, { ...hass, states });
+  const m = card._collect();
+  assert.deepEqual([m.kind, m.color, m.minK, m.maxK, m.sub], ["nightlight", "#ab47bc", 1500, 10000, ""]);
+  const picture = (rgb) => make("light-overview-card", { entities: [id] }, { ...hass, states: { ...states, [id]: { ...states[id], attributes: { ...states[id].attributes, rgb_color: rgb } } } })._item({ entity: id }).pic;
+  assert.notEqual(picture([171, 71, 188]).replace(/o\d+\w*/g, ""), picture([66, 165, 245]).replace(/o\d+\w*/g, ""));
 });

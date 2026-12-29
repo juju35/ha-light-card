@@ -70,6 +70,7 @@ export default {
     k_ceiling: "Deckenleuchte",
     k_floor: "Stehlampe",
     k_desk: "Schreibtischlampe",
+    k_nightlight: "Nachtlicht",
     k_spot: "Gartenstrahler",
     k_tree: "Weihnachtsbaum",
     k_garland: "LED-Lichterkette",
