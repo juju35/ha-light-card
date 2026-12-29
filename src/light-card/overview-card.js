@@ -59,7 +59,7 @@ export class LightOverviewCard extends rcOverview(LightCard) {
     const watts = this._hass.states[m.powerId];
     const on = m.state === "on";
     const tone = this._tone(m);
-    const name = conf.name || rcCleanName(m.name, area?.name || "", "", "");
+    const name = conf.name || m.name;
     const verb = rcEsc(`${this._t(on ? "turn_off" : "turn_on")} · ${name}`);
     return {
       id: conf.entity,
@@ -79,6 +79,14 @@ export class LightOverviewCard extends rcOverview(LightCard) {
       levelName: this._t("brightness"),
       watts: on && m.power ? Number(watts?.state) * (watts?.attributes.unit_of_measurement === "kW" ? 1000 : 1) : 0,
     };
+  }
+
+  // In one room, its name goes from the tiles: the header says it.
+  _collect() {
+    const items = super._collect();
+    const room = this._sharedArea(items);
+    if (room) for (const x of items) if (!x.conf.name) x.name = rcCleanName(x.name, room.name, "", "");
+    return items;
   }
 
   _look() {
