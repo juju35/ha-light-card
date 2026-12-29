@@ -26,3 +26,17 @@ await shoot({
   shots: [...still("floor", { scene: "floor" }), ...still("tree", { scene: "tree", night: true }), ...still("zoom", { scene: "floor", open: ".zoom" })],
   setup,
 });
+// The overview: a room (lc-overview-room), its plain header (lc-overview-plain), a light unfolded (lc-overview-open), a
+// room with a single light (lc-overview-single, lc-overview-single-plain).
+await shoot({
+  prefix: "lc-overview",
+  tag: "light-overview-card",
+  shots: [
+    ...still("room", { scene: "room" }),
+    ...still("plain", { scene: "room", config: { illustration: false } }),
+    ...still("open", { scene: "room", open: '[data-k="o-light.floor_lamp"]' }),
+    ...still("single", { scene: "lone" }),
+    ...still("single-plain", { scene: "lone", config: { illustration: false } }),
+  ],
+  setup,
+});

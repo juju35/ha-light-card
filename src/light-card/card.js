@@ -553,6 +553,8 @@ export class LightCard extends RcCard {
   static styles = `
     ha-card.lvl-on { --c: #f59f00; }
     ha-card.lvl-off, ha-card.lvl-offline { --c: var(--rc-idle); }
+    /* Unfolded in the overview, whose close button stands at the end of the header; alone there, the overview is its header. */
+    .head { display: var(--ov-head, flex); padding-right: var(--ov-close, 0); }
     .tt { flex: 1 1 0; min-width: 5ch; display: flex; flex-direction: column; }
     .tt .title { flex: none; }
     .subt { font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

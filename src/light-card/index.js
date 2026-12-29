@@ -12,3 +12,4 @@ import "./icons.js";
 import "./card.js";
 import "./editor.js";
 import "./mini-card.js";
+import "./overview-card.js";
