@@ -31,6 +31,7 @@ An illustrated Lovelace card for Home Assistant's **lights**, drawn as their fix
 |---|---|---|
 | [Light](#light) | `custom:light-card` | The fixture illustrated and its slider, the brightness and tone, colour temperature, colours, effects, scenes and the lights of a group. |
 | [Light mini](#light-mini) | `custom:light-mini-card` | The same light on its illustrated banner: the state and the tone, a zoom to the full card. |
+| [Light overview](#light-overview) | `custom:light-overview-card` | The lights of a room or of the home, one illustrated tile each: switched and dimmed there, unfolded into their full card. |
 
 | Floor lamp | Pendant cluster (group) | Christmas tree | Mini |
 |---|---|---|---|
@@ -75,6 +76,25 @@ The fixture is found from the name (in any of the card's languages: *Floor lamp*
 ### Light mini
 
 `custom:light-mini-card` — The light on the same 90 px illustrated banner (two lines with `illustration: false`): the state as the status pill after the name, then the tone (*2,700 K · Warm white*, the effect) as a chip. **Tap** the banner to switch the light — all its lights together, off when the card shows it on, else on — **hold** it for its dialog (with `navigation_path`, the header opens the path and the badge switches the light). The **zoom** button (top right) opens the full card in place, a click anywhere else folds it back (`zoom: false` removes the button).
+
+### Light overview
+
+`custom:light-overview-card` — The lights of `entities`, else of `area`, else of the whole home (room by room, a light group left out as it would show its lights twice), one tile each.
+
+- **On a tile**: the fixture, lit in the light's colour, switches it; the bar under it dims it (dragged, shown at once, sent when released); a tap on the rest unfolds the **full card** under its row, folded back by its cross, a second tap or a click elsewhere; a long press opens the light's dialog
+- **Illustrated header**: the lights' room with one of those that are on, how many are on, their average brightness and their power, and a button that turns them all off; `illustration: false` for the plain header
+- **A single light** gets a header of its own, with its switch and its bar, rather than a list of one
+- **No gap**: with an odd number of lights on two columns, the last tile takes the whole row
+
+| Overview | Unfolded | A single light |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-overview-room.png" alt="The lights of a living room" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-overview-open.png" alt="The floor lamp unfolded" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-overview-single.png" alt="The only light of a dining room" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-overview-room-dark.png" alt="The lights of a living room, dark theme" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-overview-open-dark.png" alt="The floor lamp unfolded, dark theme" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-overview-single-dark.png" alt="The only light of a dining room, dark theme" width="400"> |
+
+| `illustration: false` | A single light, `illustration: false` |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-overview-plain.png" alt="The overview without its picture" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-overview-single-plain.png" alt="A single light without its picture" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-overview-plain-dark.png" alt="The overview without its picture, dark theme" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-light-card/main/screenshots/lc-overview-single-plain-dark.png" alt="A single light without its picture, dark theme" width="400"> |
 
 ## Supported integrations
 
@@ -166,6 +186,21 @@ colors:
 # On a phone dashboard
 type: custom:light-mini-card
 entity: light.christmas_tree
+
+# The lights of the living room
+type: custom:light-overview-card
+area: living_room
+
+# The lights of a list, in its order
+type: custom:light-overview-card
+title: Downstairs
+entities:
+  - light.ceiling
+  - entity: light.corner
+    name: Corner lamp
+    kind: floor
+  - entity: light.printer_led
+    hidden: true
 ```
 
 | Option | Card | Type | Default | Description |
@@ -191,6 +226,18 @@ entity: light.christmas_tree
 | `show_controls` | both | boolean | `true` | Every control (the fixture then only shows the light) |
 | `zoom` | mini | boolean | `true` | The zoom button |
 | `language` | both | string | Home Assistant's | Advanced: one of the [languages](#translations) |
+
+The options of the overview (`both` above is the full card and the mini card; an item of `entities` takes any option of the full card, which its unfolded card then has too):
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `area` | string | the whole home | The room whose lights are shown |
+| `entities` | list | the lights found | The lights shown, in this order. An item is an entity id, or an object with `entity` and its options: `name`, `kind` (its fixture), `hidden: true` (kept in the list, not shown), `power_entity`, `scenes`… |
+| `exclude` | list | | Lights left out of the ones found (YAML only) |
+| `title` | string | the room's name | Card title |
+| `sort` | string | `config` | `config` (the order of the list, by room and name when they are found), `name`, `state` (the ones that are on first) or `power`. The tiles keep their places for a minute after they moved or the card was touched, and while one is unfolded: never under a finger about to tap again. |
+| `columns` | number | `2` | Tiles in a row, 1 to 4; one on a very narrow card |
+| `illustration`, `illustration_theme`, `room_type`, `animations`, `language` | | | As above |
 
 ## Screenshots
 

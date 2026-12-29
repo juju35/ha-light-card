@@ -21,12 +21,12 @@ const make = (tag, config, hass = makeHass()) => {
 const click = (card, sel) => card._nodes[sel].listeners.click({ stopPropagation() {} });
 const LAMP = { entity: "light.floor_lamp" };
 
-test("both cards are registered, with their editors and a picker entry", () => {
-  for (const tag of ["light-card", "light-mini-card"]) {
+test("the cards are registered, with their editors and a picker entry", () => {
+  for (const tag of ["light-card", "light-mini-card", "light-overview-card"]) {
     assert.ok(lc.customElements.get(tag), tag);
     assert.ok(lc.customElements.get(`${tag}-editor`), `${tag}-editor`);
   }
-  assert.deepEqual(json(lc.window.customCards.map((c) => c.type)), ["light-card", "light-mini-card"]);
+  assert.deepEqual(json(lc.window.customCards.map((c) => c.type)), ["light-card", "light-mini-card", "light-overview-card"]);
 });
 
 test("discovery: dimmable lights first, groups last, hidden ones never", () => {

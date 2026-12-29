@@ -40,6 +40,20 @@ const SCENES = {
   },
   garland: { area: "Living room", lights: { "light.window_garland": ["on", "Window garland", { supported_color_modes: ["onoff"], color_mode: "onoff" }] }, config: {} },
   off: { area: "Living room", lights: { "light.floor_lamp": ["off", "Floor lamp", { ...COLOR }] }, config: {} },
+  // The overview: the lights of a room, and one alone.
+  room: {
+    area: "Living room",
+    lights: {
+      "light.ceiling": ["on", "Pendant", { ...CT, ...warm(80, 2700) }],
+      "light.floor_lamp": ["on", "Floor lamp", { ...COLOR, ...warm(45, 2400) }],
+      "light.tv_strip": ["on", "TV LED strip", { ...COLOR, ...rgb(60, [171, 100, 235]) }],
+      "light.desk_lamp": ["off", "Desk lamp", { ...CT }],
+      "light.window_garland": ["off", "Window garland", { supported_color_modes: ["onoff"], color_mode: "onoff" }],
+    },
+    power: 14.2,
+    config: { entity: undefined },
+  },
+  lone: { area: "Dining room", lights: { "light.ceiling": ["on", "Pendant", { ...CT, ...warm(80, 2700) }] }, power: 14.2, config: { entity: undefined } },
   offline: { area: "Bedroom", lights: { "light.bedroom_bulb": ["unavailable", "Bedside bulb", { ...COLOR }] }, config: { kind: "filament" } },
 };
 

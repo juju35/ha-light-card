@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0 - 2026-12-29
+
+### Features
+- **Light Overview** (`custom:light-overview-card`): the lights of a room (`area`), of a list (`entities`) or of the whole home, one illustrated tile each. The fixture switches its light, the bar under it dims it, and a tap on the rest of the tile unfolds the full card under its row.
+- Its header is illustrated like the other cards' (the room, with one of the lights that are on), with how many are on, their average brightness and their power, and a button that turns them all off; `illustration: false` for the plain one.
+- A room with a **single light** gets that light's own header, with its switch and its brightness, rather than a list of one.
+- Its visual editor lists the lights: drag them in the order you want, tap a picture to choose another fixture, hide one with its eye.
+- The page never jumps: a card unfolds under the row of its tile, and the tiles keep their places for a minute after they moved or the card was touched.
+
 ## 1.6.1 - 2026-12-27
 
 ### Fixes
