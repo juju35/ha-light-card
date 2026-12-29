@@ -47,6 +47,10 @@ test("fixtures from the name, in several languages", () => {
     Plafonnier: "ceiling",
     "Lampe de bureau": "desk",
     "Lampe de chevet": "desk",
+    Veilleuse: "nightlight",
+    "Kids night light": "nightlight",
+    Nachtlicht: "nightlight",
+    Nachttischlampe: "desk",
     "Spot jardin": "spot",
     "Sapin de Noël": "tree",
     "Guirlande fenêtre": "garland",
@@ -372,7 +376,7 @@ test("the editor sets its schema and labels again once the language's translatio
 });
 
 test("the banner draws every fixture with clean markup, its own ids, and lights only with the light", () => {
-  for (const kind of ["floor", "pendant", "cluster", "chandelier", "ceiling", "desk", "bulb", "filament", "strip", "garland", "tree", "spot"]) {
+  for (const kind of ["floor", "pendant", "cluster", "chandelier", "ceiling", "desk", "nightlight", "bulb", "filament", "strip", "garland", "tree", "spot"]) {
     for (const dark of [false, true]) {
       const [on, off] = ["on", "off"].map((state) => {
         const h = makeHass();

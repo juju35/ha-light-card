@@ -14,6 +14,7 @@ export const LC_KIND_ICONS = {
   ceiling: "mdi:ceiling-light",
   floor: "mdi:floor-lamp",
   desk: "mdi:desk-lamp",
+  nightlight: "mdi:lightbulb-night",
   spot: "mdi:outdoor-lamp",
   tree: "mdi:pine-tree",
   garland: "mdi:string-lights",

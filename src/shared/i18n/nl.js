@@ -70,6 +70,7 @@ export default {
     k_ceiling: "Plafondlamp",
     k_floor: "Vloerlamp",
     k_desk: "Bureaulamp",
+    k_nightlight: "Nachtlampje",
     k_spot: "Tuinspot",
     k_tree: "Kerstboom",
     k_garland: "Led-lichtsnoer",

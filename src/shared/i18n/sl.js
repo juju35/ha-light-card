@@ -70,6 +70,7 @@ export default {
     k_ceiling: "Stropna svetilka",
     k_floor: "Stoječa svetilka",
     k_desk: "Namizna svetilka",
+    k_nightlight: "Nočna lučka",
     k_spot: "Vrtni reflektor",
     k_tree: "Novoletna jelka",
     k_garland: "LED veriga",

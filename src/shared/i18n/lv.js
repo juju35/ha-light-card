@@ -70,6 +70,7 @@ export default {
     k_ceiling: "Griestu lampa",
     k_floor: "Stāvlampa",
     k_desk: "Galda lampa",
+    k_nightlight: "Naktslampiņa",
     k_spot: "Dārza prožektors",
     k_tree: "Ziemassvētku eglīte",
     k_garland: "LED virtene",

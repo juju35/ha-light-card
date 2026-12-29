@@ -70,6 +70,7 @@ export default {
     k_ceiling: "Mennyezeti lámpa",
     k_floor: "Állólámpa",
     k_desk: "Asztali lámpa",
+    k_nightlight: "Éjjeli fény",
     k_spot: "Kerti reflektor",
     k_tree: "Karácsonyfa",
     k_garland: "LED fényfüzér",

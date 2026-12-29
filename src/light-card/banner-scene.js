@@ -6,7 +6,7 @@ import { decorSvg } from "./scene-furniture.js";
 import { WALLS, countIds, floorSvg, scenePalette, wallSvg } from "./scene-kit.js";
 
 // The wall behind each fixture.
-export const LC_PLACES = { floor: "warm", pendant: "warm", cluster: "warm", chandelier: "warm", ceiling: "peach", desk: "ice", bulb: "warm", filament: "peach", strip: "lilac", garland: "warm", tree: "warm", spot: "sky" };
+export const LC_PLACES = { floor: "warm", pendant: "warm", cluster: "warm", chandelier: "warm", ceiling: "peach", desk: "ice", nightlight: "lilac", bulb: "warm", filament: "peach", strip: "lilac", garland: "warm", tree: "warm", spot: "sky" };
 
 // The wall and the floor of each room, when the light is in one.
 const LC_ROOM_PLACES = {

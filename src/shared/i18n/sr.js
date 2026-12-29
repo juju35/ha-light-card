@@ -71,6 +71,7 @@ export default {
     k_ceiling: "Плафоњера",
     k_floor: "Подна лампа",
     k_desk: "Стона лампа",
+    k_nightlight: "Ноћно светло",
     k_spot: "Баштенски рефлектор",
     k_tree: "Новогодишња јелка",
     k_garland: "LED гирланда",

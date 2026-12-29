@@ -70,6 +70,7 @@ export default {
     k_ceiling: "Plafoniera",
     k_floor: "Piantana",
     k_desk: "Lampada da scrivania",
+    k_nightlight: "Luce notturna",
     k_spot: "Faretto da giardino",
     k_tree: "Albero di Natale",
     k_garland: "Ghirlanda LED",

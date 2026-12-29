@@ -70,6 +70,7 @@ export default {
     k_ceiling: "Loftslampe",
     k_floor: "Gulvlampe",
     k_desk: "Skrivebordslampe",
+    k_nightlight: "Natlys",
     k_spot: "Havespot",
     k_tree: "Juletræ",
     k_garland: "LED-lyskæde",

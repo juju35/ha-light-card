@@ -70,6 +70,7 @@ export default {
     k_ceiling: "Stropné svietidlo",
     k_floor: "Stojacia lampa",
     k_desk: "Stolová lampa",
+    k_nightlight: "Nočné svetlo",
     k_spot: "Záhradný reflektor",
     k_tree: "Vianočný stromček",
     k_garland: "LED reťaz",

@@ -70,6 +70,7 @@ export default {
     k_ceiling: "Plafonieră",
     k_floor: "Lampadar",
     k_desk: "Lampă de birou",
+    k_nightlight: "Lampă de veghe",
     k_spot: "Proiector de grădină",
     k_tree: "Brad de Crăciun",
     k_garland: "Ghirlandă LED",
