@@ -70,12 +70,13 @@ export const lcFixture = (kind, { parts, uid, night, moving, framed = false }) =
     case "nightlight": {
       // A sleeping moon on its wooden foot, a star beside it
       const moon = "M58 14A34 34 0 1 0 84 62A28 28 0 1 1 58 14Z";
-      const body = p(0).on ? lcMix(p(0).color, "#ffffff", 0.45) : "#e9ecf1";
-      const line = p(0).on ? lcMix(p(0).color, "#5a3a10", 0.45) : "#9aa5b3";
+      // Unlit on a dark card, it must not shine
+      const body = p(0).on ? lcMix(p(0).color, "#ffffff", 0.45) : night ? "#56606f" : "#e9ecf1";
+      const line = p(0).on ? lcMix(p(0).color, "#5a3a10", 0.45) : night ? "#8792a3" : "#9aa5b3";
       return `${lcGlow(46, 50, 50, 0, uid, p(0))}<ellipse cx="50" cy="98.5" rx="28" ry="2.5" fill="#000" opacity=".16"/><rect x="26" y="86" width="48" height="12" rx="6" fill="${night ? "#8a6642" : "#c0905e"}"/><rect x="30" y="88" width="40" height="2" rx="1" fill="#ffffff" opacity=".35"/>
         <path d="M44 78h18l3 10H41z" fill="${night ? "#74553a" : "#a87a4c"}"/><path d="${moon}" fill="${body}" stroke="${line}" stroke-width="1.6" stroke-linejoin="round"/>
         <path d="M23 52q4 4 8 1M27 66q4 3 7-1" stroke="${line}" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-        <path d="M70 30l2.600 5.300 5.900.9-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.9z" fill="${p(0).on ? lcMix(p(0).color, "#ffffff", 0.7) : "#d3d9e0"}" stroke="${line}" stroke-width="1" stroke-linejoin="round">${p(0).on ? lcTwinkle(moving, 0) : ""}</path>`;
+        <path d="M70 30l2.600 5.300 5.900.9-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.9z" fill="${p(0).on ? lcMix(p(0).color, "#ffffff", 0.7) : night ? "#56606f" : "#d3d9e0"}" stroke="${line}" stroke-width="1" stroke-linejoin="round">${p(0).on ? lcTwinkle(moving, 0) : ""}</path>`;
     }
     case "spot":
       return `${cone(0, "M44 62L0 0H52L58 58Z")}${lcGlow(48, 60, 22, 0, uid, p(0))}<path d="M46 100V78h8v22" fill="${shade}"/>
