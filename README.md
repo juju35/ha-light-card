@@ -81,7 +81,7 @@ The fixture is found from the name (in any of the card's languages: *Floor lamp*
 
 `custom:light-overview-card` — The lights of `entities`, else of `area`, else of the whole home (room by room, a light group left out as it would show its lights twice), one tile each.
 
-- **On a tile**: the fixture, lit in the light's colour, switches it; the bar under it dims it (dragged, shown at once, sent when released); a tap on the rest unfolds the **full card** under the header, folded back by its cross, a second tap or a click elsewhere; a long press opens the light's dialog
+- **On a tile**: the fixture, lit in the light's colour, switches it; the bar under it dims it (dragged, shown at once, sent when released); a tap on the rest unfolds the **full card** under its row, folded back by its cross, a second tap or a click elsewhere; a long press opens the light's dialog
 - **Illustrated header**: the lights' room with one of those that are on, how many are on, their average brightness and their power, and a button that turns them all off; `illustration: false` for the plain header
 - **A single light** gets a header of its own, with its switch and its bar, rather than a list of one
 - **No gap**: with an odd number of lights on two columns, the last tile takes the whole row
@@ -235,7 +235,7 @@ The options of the overview (`both` above is the full card and the mini card; an
 | `entities` | list | the lights found | The lights shown, in this order. An item is an entity id, or an object with `entity` and its options: `name`, `kind` (its fixture), `hidden: true` (kept in the list, not shown), `power_entity`, `scenes`… |
 | `exclude` | list | | Lights left out of the ones found (YAML only) |
 | `title` | string | the room's name | Card title |
-| `sort` | string | `config` | `config` (the order of the list, by room and name when they are found), `name`, `state` (the ones that are on first) or `power` |
+| `sort` | string | `config` | `config` (the order of the list, by room and name when they are found), `name`, `state` (the ones that are on first) or `power`. The tiles keep their places for a minute after they moved or the card was touched, and while one is unfolded: never under a finger about to tap again. |
 | `columns` | number | `2` | Tiles in a row, 1 to 4; one on a very narrow card |
 | `illustration`, `illustration_theme`, `room_type`, `animations`, `language` | | | As above |
 

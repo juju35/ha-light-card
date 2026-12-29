@@ -86,6 +86,11 @@ export class LightOverviewCard extends rcOverview(LightCard) {
     const items = super._collect();
     const room = this._sharedArea(items);
     if (room) for (const x of items) if (!x.conf.name) x.name = rcCleanName(x.name, room.name, "", "");
+    // What is drawn of each light, as it is drawn: its other attributes never draw the card again.
+    for (const x of items) {
+      const { m } = x;
+      x.sig = [x.name, x.area?.name, x.on, x.na, x.kind, x.pic, x.state, x.tone, x.level == null ? null : Math.round(x.level * 100), Math.round(x.watts * 10), m.power, this._status(m), this._tone(m), this._icon(m)];
+    }
     return items;
   }
 

@@ -126,7 +126,7 @@ live("a tap unfolds the full card, kept through the updates; the cross, a second
   await page.evaluate(() => (window.card = window.el.shadowRoot.querySelector(".ovp light-card")));
   await page.evaluate(() => window.push());
   assert.equal(await page.evaluate(() => window.card === window.el.shadowRoot.querySelector(".ovp light-card") && window.card._config.entity), "light.dining_left");
-  assert.equal(await page.evaluate(() => window.el.shadowRoot.querySelector(".ovp").nextElementSibling.className), "grid");
+  assert.equal(await page.evaluate(() => window.el.shadowRoot.querySelector(".ovp").parentNode.className), "grid");
   await page.locator(".ovclose").click();
   assert.equal(await page.locator(".ovp").count(), 0);
   await hit.click();
@@ -161,4 +161,36 @@ live("the editor: moved with the keyboard and the mouse, drawn otherwise, hidden
   assert.equal((await sent()).entities[0], "light.dining_center");
   await page.locator(".reset").click();
   assert.deepEqual(await sent(), { type: "custom:light-overview-card-editor", area: "dining" });
+});
+
+live("a tile near the end of the page unfolds under its row: the page never goes up, nor when it is folded back", "light-overview-card", { area: undefined }, async (page) => {
+  await page.setViewportSize({ width: 1000, height: 420 });
+  await page.evaluate(() => {
+    // As in Safari, nothing keeps in place what is on screen.
+    document.documentElement.style.overflowAnchor = "none";
+    for (const where of ["afterbegin", "beforeend"]) document.body.insertAdjacentHTML(where, '<div style="height: 900px"></div>');
+  });
+  const id = await page.locator(".ovt").last().getAttribute("data-id");
+  const tile = page.locator(`.ovt[data-id="${id}"]`);
+  const at = () => page.evaluate((id) => {
+    const root = window.el.shadowRoot;
+    const of = (n) => n?.getBoundingClientRect();
+    return { y: Math.round(window.scrollY), tile: of(root.querySelector(`.ovt[data-id="${id}"]`)).bottom, panel: of(root.querySelector(".ovp"))?.top };
+  }, id);
+  await page.evaluate((id) => {
+    const box = window.el.shadowRoot.querySelector(`.ovt[data-id="${id}"]`).getBoundingClientRect();
+    window.scrollTo(0, window.scrollY + box.bottom - 300);
+  }, id);
+  const before = await at();
+  await tile.locator(".hit").click({ position: { x: 90, y: 6 } });
+  await page.waitForTimeout(700);
+  const open = await at();
+  assert.ok(open.y >= before.y, `${before.y} -> ${open.y}`);
+  assert.ok(open.panel >= open.tile && open.panel - open.tile < 40, JSON.stringify(open));
+  await tile.locator(".hit").click({ position: { x: 90, y: 6 } });
+  await page.waitForTimeout(100);
+  const folded = await at();
+  assert.equal(folded.panel, undefined);
+  assert.equal(folded.y, open.y);
+  assert.ok(Math.abs(folded.tile - open.tile) < 1);
 });
