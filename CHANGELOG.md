@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.2 - 2026-12-30
+
+### Performance
+- **Mini card**: an update of another device of the house no longer writes to it (the detail button's label and icon were set again each time).
+
 ## 1.9.1 - 2026-12-29
 
 ### Fixes
