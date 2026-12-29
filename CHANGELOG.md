@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.1 - 2026-12-29
+
+### Fixes
+- A light named *Entrée* was drawn as a Christmas tree, for the *tree* in its name: a short word now has to stand alone, or to start one.
+
 ## 1.7.0 - 2026-12-29
 
 ### Features
