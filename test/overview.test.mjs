@@ -211,3 +211,16 @@ live("the button of a tile is round and its icon in its middle, on a phone too",
   assert.ok(seen.length >= 3);
   assert.deepEqual([...new Set(seen)], ["40,40,true,true"]);
 });
+
+live("the drawings of a device, for a page that lets them be chosen: those of the editor, whatever is set", "light-overview-card", {}, async (page) => {
+  const r = await page.evaluate((entity) => {
+    const el = document.querySelector("#root").firstElementChild;
+    const read = (more) => el.constructor.pictures({ hass: el._hass, entry: { entity, name: "Here", ...more }, language: "en" });
+    const { options, auto, list } = read();
+    return { options, auto, list, same: read({ kind: list.at(-1).value }).auto };
+  }, "light.floor_lamp");
+  assert.deepEqual(r.options, ["kind"]);
+  assert.ok(r.auto);
+  assert.equal(r.same, r.auto, "the one it has by itself, whatever is set");
+  assert.ok(r.list.length > 5 && r.list.every((x) => r.options.includes(x.option) && x.value && x.label && /<(svg|img)/.test(x.art)));
+});

@@ -80,6 +80,18 @@ export const ovDragRow = (ev, done) => {
 // drawings ({ value, label, art }).
 export const rcOverviewEditor = ({ card, fields, helpers, domains, option, choices }) =>
   class extends HTMLElement {
+    // For a page that builds the card for a room and lets the drawing of a device be chosen: those it can have, for `entry`, its
+    // entry in `entities`, named in `language`. `auto`: the name of the one found by itself; `styles`: those the drawings need.
+    static pictures({ hass, entry, language }) {
+      const probe = document.createElement(card.tag);
+      const bare = Object.fromEntries(Object.entries(entry).filter(([k]) => k !== option));
+      probe.setConfig({ entities: [bare], ...(language && { language }) });
+      probe._hass = hass;
+      const item = probe._item(bare);
+      const lang = rcLang(card.i18n, hass, probe._config);
+      return { options: [option], auto: item.kindName || "", styles: "", list: choices(probe, item, lang).map((c) => ({ option, ...c })) };
+    }
+
     setConfig(config) {
       this._config = config;
       this._update();
