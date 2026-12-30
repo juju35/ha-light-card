@@ -21,6 +21,11 @@ export class LightOverviewCard extends rcOverview(LightCard) {
     .fxt .glow, .pic .glow { opacity: calc(.25 + .75 * var(--lv, 1)); }
     .lone .pic { flex: none; width: 60px; height: 60px; }`;
 
+  // The drawings a device of `entities` can have, for a page that lets them be chosen (see the editor).
+  static pictures(asked) {
+    return LightOverviewCardEditor.pictures(asked);
+  }
+
   static getStubConfig() {
     return {};
   }
