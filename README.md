@@ -226,7 +226,7 @@ entities:
 | `show_colors` | both | boolean | `true` | Colour temperature, white tones and colours |
 | `show_effects` | both | boolean | `true` | The light's effects |
 | `show_members` | both | boolean | `true` | The lights of a group |
-| `animations` | both | boolean | `true` | Twinkling bulbs and flickering flames |
+| `animations` | both | boolean | `true` | Twinkling bulbs and flickering flames. `false` stops everything that moves in this card, its transitions too |
 | `show_controls` | both | boolean | `true` | Every control (the fixture then only shows the light) |
 | `zoom` | mini | boolean | `true` | The zoom button |
 | `language` | both | string | Home Assistant's | Advanced: one of the [languages](#translations) |
